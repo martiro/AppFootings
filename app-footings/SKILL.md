@@ -66,10 +66,10 @@ The aim is to ask the questions the user should be asking themselves.
 1. Ask the user to tell the story of the problem in their own words (see Phase 1). Listen first, then ask targeted questions.
 2. Write the Brief.
 3. Propose a complexity level with a one-line rationale (see §5). Show which deliverables and design aspects that level includes, and any triggers already detected. Let the user confirm or change it.
-4. Create the **Project Register** (§3) and proceed phase by phase.
+4. Create the **Project Register (working rules)** (§3) now, as an editable document, and link it from the project's persistent instructions. Then proceed phase by phase.
 
 **Resuming**
-1. Read the Project Register and the Master first.
+1. Read the Project Register (working rules) first, reached through the link in the project's persistent instructions, then the Master.
 2. Summarise in 3–5 lines where the project stands: current phase, open points count, documents not aligned.
 3. Propose the next step (advisor, §9) unless the user already asked for something specific.
 
@@ -119,7 +119,7 @@ Use this mode when a project is already under way (code, documents, designs, tic
 
 ---
 
-## 3. Document hierarchy and Project Register
+## 3. Document hierarchy and Project Register (working rules)
 
 ### Hierarchy (top → bottom)
 
@@ -141,16 +141,22 @@ Use this mode when a project is already under way (code, documents, designs, tic
 
 Business & roadmap is kept separate from the others, but it is part of impact analysis: every functional change is checked against it, and every business decision (plans, limits, pricing tiers) is checked against the Master and the parameters in the Solution design.
 
-### Project Register
+### Project Register (working rules)
 
-The skill maintains a short register (in the project knowledge, or as the first section of the Master if there is no other place). It is a working tool, not a deliverable to discuss. It contains:
+The skill maintains one short register per project. It is a working tool, not a deliverable to discuss, and the only governance document: do not create a second one. It contains:
 
 - project name, chosen complexity level, active triggers;
 - the list of documents with link, hierarchy level, status (not started / draft / validated / needs alignment) and last change;
 - the **copies table**: wherever content is duplicated by hand (e.g. screen thumbnails copied into processes, screens used in the navigable prototype, a feature list copied into the roadmap), record where each copy lives, so a change to the original can update every copy;
-- the ID prefixes in use (§4).
+- the ID prefixes in use (§4);
+- the **working rules** of this project:
+  - the document hierarchy and the update order, as they apply to this project's documents;
+  - where screen copies live inside the processes document, and the screen-sequence format used;
+  - the counters and indexes that must stay aligned (number of processes, screens, features and open points, and where each is listed).
 
-Update the register whenever a document is created, changes status or gains a copy.
+**An editable document, linked from the instructions.** Create the register early (right after the level is confirmed) as an editable document: a living document or a file in the project. Link it from the project's persistent instructions, whatever the environment uses (project instructions, a rules file). The reason: instructions that are always loaded in context but that the agent cannot edit tend to drift out of date. An editable document stays current, but only if those instructions point to it, so the agent knows to read it first.
+
+Update the register whenever a document is created, changes status or gains a copy, and whenever the number of processes, screens or features, or the screen copies, change.
 
 ---
 
@@ -177,7 +183,7 @@ Use short, stable IDs. Never renumber; retire IDs instead.
 | PR-nn | Implementation prompt | Prompts |
 | AS-nn | As-is finding: discrepancy or gap (reverse mode) | As-is report |
 
-**Traceability matrix** (Standard and Complete levels; light version at Essential): one row per feature, columns for rules, screens, processes, parameters, plan/tier, roadmap phase, tests, prompt. It turns cascade checks into a mechanical lookup: when F-07 changes, the row shows exactly what to revisit. Keep it in the Master appendix or the Project Register.
+**Traceability matrix** (Standard and Complete levels; light version at Essential): one row per feature, columns for rules, screens, processes, parameters, plan/tier, roadmap phase, tests, prompt. It turns cascade checks into a mechanical lookup: when F-07 changes, the row shows exactly what to revisit. Keep it in the Master appendix or the Project Register (working rules).
 
 ---
 
@@ -239,7 +245,7 @@ Legend: ● required · ◐ recommended or in light form · ○ only if a trigge
 | Multi-tenancy | ○ | ◐ | ● |
 | Offline and sync | ○ | ◐ | ● |
 | Localisation | ○ | ◐ | ● |
-| Observability and product metrics | ○ | ◐ | ● |
+| Observability and product metrics | ◐ health check + external probe once live; cookieless analytics | ● + check history and Service status page | ● |
 
 ### 5.3 Triggers (apply at any level)
 
@@ -260,8 +266,11 @@ When a signal emerges from the Brief or later conversation, propose the related 
 | many users, peaks, real-time | NFRs, observability, performance tests |
 | behaviour that must be tuned without releases | parameters and feature flags |
 | regulated sector (health, finance, public sector) | sector rules in Compliance, stronger audit |
+| public pages that should be found by search engines | search-console setup and basic indexing checks |
+| ads, marketing trackers or profiling | consent banner with equal accept and reject, a settings toggle to change the choice, and full consent management in Compliance. If such services are planned but not yet active, design the banner and the toggle now and mark them inactive |
+| the product is run as a service for many users or customers | a platform admin console, planned in the first development phase, not after launch (scope: Solution design, section 21) |
 
-Record active triggers in the Project Register.
+Record active triggers in the Project Register (working rules).
 
 ---
 
@@ -328,6 +337,8 @@ Useful prompts to find gaps:
 - What happens at period boundaries (end of season/month/year)?
 - What can be automated with a default, and what must a person decide?
 
+Keep running concerns out of the functional analysis: health checks, environments and service plan limits belong to Solution design and Architecture (§0, "technical at the right moment"). The exception is what users or admins see: when its trigger is active, the **platform admin console** (§5.3) is a feature (F-) specified here like any other, including its **Service status** page from Standard up. Both then get screens in the Mock-ups, processes (e.g. "Investigate an outage") and tests.
+
 **Deliverable: Master**
 1. Purpose and scope (link to Brief)
 2. Glossary
@@ -383,7 +394,7 @@ Useful prompts to find gaps:
 **How**: list processes from features and scenarios (P-). For each: actors, trigger, preconditions, steps, variants/alternative paths, outcomes, rules applied, notifications sent. Then add a **"Screen sequence"**:
 - if the flow crosses several screens: readable copies of the screens in order, numbered, with the screen name and the steps covered, arrows labelled with the action leading to the next screen, and a line of links to the originals;
 - if it happens in one screen (or an original already shows the sequence): just a link.
-Record every copy in the Project Register copies table.
+Record every copy in the copies table of the Project Register (working rules).
 
 **Deliverable: Processes**: index → one section per process (actors, trigger, preconditions, steps, variants, outcomes, rules, notifications, screen sequence).
 
@@ -409,7 +420,7 @@ Record every copy in the Project Register copies table.
    - *platform parameters*: moved out of code so behaviour can be tuned without releases (limits, durations, thresholds, prices, plan limits);
    - *feature flags*: switch features on/off per environment, tenant or plan.
    For each: name, level, default, allowed range, who can change it, where it is used, how it is explained to the user.
-4. **Modularity**: which components are pluggable or replaceable (e.g. payment provider, weather source, notification channel), and the interface each must respect.
+4. **Modularity**: which components are pluggable or replaceable (e.g. payment provider, weather source, notification channel, analytics provider), and the interface each must respect.
 5. **External integrations** (INT-): system, purpose, direction, data exchanged, frequency, failure behaviour, cost and who pays for it.
 6. **Form factor**: mobile-first / desktop-first / both; breakpoints.
 7. **App type**: web, PWA, hybrid or native, with reasons (device features, store presence, offline, budget).
@@ -426,6 +437,20 @@ Record every copy in the Project Register copies table.
 18. **Empty states, errors and edge cases**: catalogue per area.
 19. **Measurable NFRs** (NFR-): response times, expected load and peaks, availability, data volumes, security baseline.
 20. **Observability and product metrics**: technical monitoring, and the product metrics that tell whether the solution works for users (activation, retention, key actions).
+    - *Health check* (always, as soon as the service is online with real users or real data): a dedicated endpoint that verifies every internal component (app, database read and write, authentication, file storage, server-side functions); reports external services separately, without failing the main check; returns per-component status and timings; exposes no data; is protected by a key and a rate limit. An external synthetic probe (free tiers are fine) calls it at regular intervals and alerts when it fails.
+    - *Check history* (Standard and Complete): every check result is stored in a technical table: environment, timestamp, trigger (probe or manual), overall and per-component result, response time, error. Retention is a platform parameter (PAR-), with daily rollups. The admin console shows it on the **Service status** page: current status per component and environment, check history with filters, availability and downtime periods, a "run check now" button.
+    - *Analytics* (always): cookieless analytics, hosted or self-hosted, so no cookie banner is needed at launch. A privacy expert must confirm this for the user's jurisdiction: record it as a mandatory confirmation in Compliance. Keep the analytics script behind a single component (section 4) so the provider can be replaced or switched off in one place.
+21. **Platform admin console** (when its trigger is active, §5.3): its scope grows with the product's traits, not with a fixed tier.
+
+    | Product trait | Console scope |
+    |---|---|
+    | always, when the console exists | configurable parameters (limits and values changed without code changes) and an immutable audit log of admin actions |
+    | paid product | plans, trials and promotions |
+    | gradual rollouts or beta groups | feature flags with targeted activation |
+    | several administrators | role-based permissions for admins |
+    | from Standard up | product metrics and reports, communications to users, support and moderation with privacy limits (no access to private content beyond what support strictly needs, and access is logged), and the Service status page (section 20) |
+
+    Each part maps to the relevant sections here: parameters (3), roles and permissions (2), audit (8).
 
 **Exit**: every in-scope aspect is filled or explicitly marked "not applicable, because…"; no contradiction with the Master.
 
@@ -436,7 +461,7 @@ Record every copy in the Project Register copies table.
 **Checklist (include what applies)**
 - **GDPR**: personal data inventory, legal bases, consent, minimisation, retention, data subject rights (access, rectification, deletion, portability), processors and data location, DPIA need, privacy by design.
 - **AI Act**: whether AI is used, risk classification, transparency obligations (users must know they interact with AI or AI-generated content), human oversight, logging.
-- **ePrivacy**: cookies, tracking, analytics consent, push/email marketing consent.
+- **ePrivacy**: cookies, tracking, analytics consent, push/email marketing consent. If the design relies on cookieless analytics to avoid a cookie banner, record a **mandatory confirmation** (LEG-) that a privacy expert must give for the jurisdiction: in the EU, the ePrivacy rules can also cover forms of device access other than cookies. If ads, marketing trackers or profiling are planned, add full consent management (§5.3).
 - **Digital Services Act**: if user content or marketplace: notice and action, reporting, transparency, trader information.
 - **European Accessibility Act**: applicability and requirements.
 - **Consumer protection**: subscriptions, renewals, right of withdrawal, clear pricing, terms of service.
@@ -477,19 +502,23 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 1. Architectural drivers (from NFR-, compliance, integrations, budget, team skills)
 2. Technology stack per layer (client, backend, data, messaging, storage, AI if any), with reasons and rejected alternatives (Complete level)
 3. Application modules and responsibilities (mapped to F- and modular components)
-4. Interactions and protocols between modules and with external systems (REST/GraphQL, websockets/push, queues, webhooks)
+4. Interactions and protocols between modules and with external systems (REST/GraphQL, websockets/push, queues, webhooks), including the analytics provider behind its single component and the external probe that calls the health check
 5. Data architecture (stores, main schemas derived from E-, retention, backups)
 6. Security architecture (authentication, authorisation, secrets, encryption in transit/at rest)
 7. Parametrisation and feature-flag mechanism
 8. Deployment (environments, hosting, regions for data location, CI/CD, release strategy for app stores if native/hybrid)
-9. Observability (logging, metrics, tracing, alerting, audit log storage)
+   - Separate test and production environments as soon as there are real users or real data (always). Complete level: a separate staging environment as well.
+   - If a managed service pauses inactive environments, plan for it. Using the health-check probe to keep an environment awake is acceptable **only if the provider's terms allow it**; otherwise choose a different plan or provider, or accept the pause and document it.
+9. Observability (logging, metrics, tracing, alerting, audit log storage; the health-check endpoint, its external probe and, from Standard, the check-results table)
 10. Scalability and performance strategy (against NFR-)
 11. Running costs estimate and cost drivers
+   - **Plan limits** (always): for every managed service, free or paid, check the number of active projects or instances, pauses after inactivity and quotas. Record them as constraints, with their consequence on the design.
+   - For side tools (analytics, monitoring and similar), prefer hosted offerings when self-hosting would use up a scarce slot of a limited plan.
 12. Architecture decisions log (ARC-): decision, context, options, consequences
 
-**Diagrams** (Mermaid or equivalent): context diagram, container/module diagram, key sequence diagrams for the main processes, deployment diagram, data model (ER) diagram.
+**Diagrams** (Mermaid or equivalent): context diagram, container/module diagram, key sequence diagrams for the main processes, deployment diagram (with its environments), data model (ER) diagram.
 
-**Exit**: every NFR, integration and compliance constraint has an architectural answer.
+**Exit**: every NFR, integration and compliance constraint has an architectural answer; the plan limits of every managed service are recorded.
 
 ### Phase 10: **Test plan**
 
@@ -505,6 +534,9 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - **Audit** → each logged operation produces the expected record; nothing is truly deleted where cancellation is required.
 - **Empty/error states** → each catalogued state is reachable and displayed as designed.
 - **Compliance** (LEG-) → consent, data export, deletion, transparency notices.
+- **Consent** (when the ads, trackers or profiling trigger is active) → the user's choice is respected; reject is as easy as accept; no tracker loads before consent.
+- **Health check** (always, once live) → all components healthy; one internal component down fails the main check; one external service down passes the main check and reports that service as degraded; a missing or invalid key is rejected; the rate limit is enforced.
+- **Service status page** (Standard and Complete) → check results are stored and shown with the history and filters; "run check now" records a manual check; retention follows its PAR-.
 - **NFR-** → performance/load, availability, security tests (Standard: basic; Complete: full, incl. load profiles and security testing).
 - **Accessibility** → automated + manual checks against the target.
 - **Visual** → key screens match the Visual guidelines.
@@ -524,9 +556,9 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 
 **Prompt set (scale to level)**
 - **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions, "do not invent rules: ask or flag", definition of done, how to report deviations back.
-- **PR-01 Project foundation and architecture**: stack, repository structure, environments, CI/CD, configuration and parameter/feature-flag mechanism, audit logging, authentication skeleton, observability.
+- **PR-01 Project foundation and architecture**: stack, repository structure, environments, CI/CD, configuration and parameter/feature-flag mechanism, audit logging, authentication skeleton, observability (health-check endpoint and external probe, analytics behind one component).
 - **PR-02 Design system**: implement Visual guidelines as tokens and components with their states; accessibility baseline.
-- **PR-03…n Feature modules**, ordered by roadmap phase and dependency (domain model first). Each one contains:
+- **PR-03…n Feature modules**, ordered by roadmap phase and dependency (domain model first). When its trigger is active, the platform admin console has its own prompt in the first development phase. Each one contains:
   1. Objective
   2. Scope in / out (F- IDs)
   3. Domain entities and states involved (E-)
@@ -570,6 +602,10 @@ Run these at each phase exit and after every significant change. Report findings
 - Every plan limit and roadmap feature in Business matches the Master and PAR-.
 - Every LEG- requirement is reflected in Master/design and tested.
 - Every NFR- has an architectural answer and a test.
+- The counters and indexes in the Project Register (working rules) (processes, screens, features, open points) match the documents.
+- Once live: the health check and its probe are designed and tested; from Standard, the Service status page is specified in the Master and tested.
+- If the consent trigger is active, consent is respected and tested; otherwise analytics is cookieless and its LEG- confirmation is listed.
+- The admin console scope matches the product traits that are active.
 - No document contains decisions absent from the Master.
 - Terms are used consistently with the glossary.
 
@@ -588,7 +624,7 @@ For every change or decision, in this order:
    - Updated: document → sections
    - Not yet aligned: document → section → what is missing
    - New open points, if any
-7. **Update** the Project Register (status, last change).
+7. **Update** the Project Register (working rules): status, last change, and its counters and indexes, which must match the documents.
 
 **Loop until stable.** While updating a lower document (step 5), a new gap or contradiction may appear. For example, a process step needs a notification that the Master never defined. When that happens:
 1. pause the cascade;
@@ -606,7 +642,7 @@ If the user asks to edit a lower document directly with a functional change, do 
 Activate when the user is unsure, asks "what now?", "what first?", "which option?", or when you detect a risky decision.
 
 ### 9.1 "How do I proceed?"
-Read the register and the Master; then recommend **one** next step with the reason, e.g.:
+Read the Project Register (working rules) and the Master; then recommend **one** next step with the reason, e.g.:
 - blocking open points → resolve them before the next phase (list the blocking ones);
 - documents marked "needs alignment" → align before adding new content;
 - phase exit criteria met → move to the next phase;
@@ -621,6 +657,7 @@ Apply in order:
 4. **Value vs effort**: quick wins first; big bets only with clear value.
 5. **Risk**: features with unvalidated assumptions → small version first, to learn.
 6. **Defer** whatever can wait without blocking anything; name it as a future evolution.
+When the admin console trigger is active, the console belongs with the core flow in the first release: parameters, audit and support are needed from day one.
 For a compact view, classify with MoSCoW and show the resulting first-release scope.
 
 ### 9.3 "Which option?" (decision patterns)
@@ -632,7 +669,7 @@ Present 2–3 options with trade-offs, recommend one, and explain why. Where it 
 - **Reuse validated models** from comparable products before inventing.
 - **Simplest first version**, with the evolution written down as a placeholder.
 - **Fast setup**: everything configurable has a ready default; explanations are discreet (a short line under the field or good inline help), not question marks everywhere.
-- **Costs must be covered**: any recurring external cost (storage, APIs, messaging) needs a limit or a paying plan.
+- **Costs must be covered**: any recurring external cost (storage, APIs, messaging) needs a limit or a paying plan. Free tiers have limits too: check active-project caps, quotas and pauses after inactivity before relying on them.
 - **Platform never holds money** unless the business deliberately accepts the regulatory burden.
 - **Privacy by default**: the minimum visibility that still makes the feature work.
 
@@ -647,7 +684,7 @@ The goal is to share and validate the solution before building it.
 - Recommend validation moments: Brief (with stakeholders), Mock-ups and navigable prototype (with partners and a few target users, who play the main processes while you note where they hesitate, using prepared questions), Business (with whoever funds or sells it), Architecture (with whoever builds it).
 - Deliverables are shared as they are (rule 11): no separate "presentation version" to keep aligned.
 - Feedback is treated as changes and goes through the change procedure (§8).
-- Mark documents as "validated" in the register only after the user says so.
+- Mark documents as "validated" in the Project Register (working rules) only after the user says so.
 
 ---
 

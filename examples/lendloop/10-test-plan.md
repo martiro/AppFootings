@@ -33,3 +33,10 @@ Unit tests for rules and state transitions, integration tests on the API, end-to
 | R-09 | T-033 |
 | P-03 | T-030, T-034, T-035, T-036 |
 | N-03 / N-04 / N-05 | T-038, T-030, T-034 |
+
+## Test cases (health check, Solution design § 20)
+| ID | Source | Derived by rule | Steps | Expected |
+|---|---|---|---|---|
+| T-050 | Health check | health check → internal component down | Stop object storage, call the endpoint with the key | Main check fails; storage reported down with its timing |
+| T-051 | Health check, INT-01 | health check → external service down | Make the push provider unreachable | Main check passes; INT-01 reported as degraded |
+| T-052 | Health check | health check → protection | Call without a key, then exceed the rate limit | 401 without exposing data; then 429 |

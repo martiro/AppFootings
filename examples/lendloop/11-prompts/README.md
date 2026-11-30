@@ -11,6 +11,7 @@ Target agent: a coding agent working in the repository (neutral form, with the r
 | PR-04 | Catalogue | 1 | F-04 |
 | [PR-05](PR-05-borrowing.md) | **Borrowing** | 1 | F-03 |
 | PR-06 | Loans, chat and notifications | 1 | F-05, F-06, F-07 |
+| PR-09 | Platform admin console | 1 | F-10 |
 | PR-07 | Group rules and reliability record | 2 | F-08, F-09 |
 | PR-08 | Testing and hardening | 1–2 | all |
 

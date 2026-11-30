@@ -125,19 +125,20 @@ Decides how the solution is structured:
 - modularity, integrations, form factor and app type;
 - audit, APIs, authentication, notifications;
 - offline, multi-tenancy, data lifecycle, media, localisation, accessibility;
-- edge cases, measurable NFRs, observability.
+- edge cases, measurable NFRs, observability: a protected health check with an external probe once the service is live, cookieless analytics behind one component, and from Standard a check history shown on a Service status page;
+- the platform admin console, when the product runs as a service for many users, with a scope that follows the product's traits.
 
 **7. Legal → Compliance**
-Spots legal constraints early so they shape the design: GDPR, AI Act, ePrivacy, DSA, Accessibility Act, consumer protection, payments, app stores, minors, licences. It is a preliminary risk analysis, not legal advice.
+Spots legal constraints early so they shape the design: GDPR, AI Act, ePrivacy, DSA, Accessibility Act, consumer protection, payments, app stores, minors, licences. Cookieless analytics needs a privacy expert's confirmation for your jurisdiction, recorded as a requirement, not a footnote. It is a preliminary risk analysis, not legal advice.
 
 **8. Value → Business & roadmap**
 Defines segments, plans and limits, pricing logic, cost drivers, comparable models and release phases. It is a separate track, written only after the Master converges, but it is checked against everything else.
 
 **9. Technical analysis → Architecture**
-Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams.
+Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams. Test and production are separate as soon as there are real users or data (plus staging at Complete), and the plan limits of every managed service, free or paid, are recorded as constraints.
 
 **10. Verification → Test plan**
-Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable.
+Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit) and, when trackers are planned, consent.
 
 **11. Hand-off → Implementation prompts**
 A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team.
@@ -199,7 +200,7 @@ Not every project needs everything. After the Brief, AppFootings proposes a leve
 | Multi-tenancy | ○ | ◐ | ● |
 | Offline and sync | ○ | ◐ | ● |
 | Localisation | ○ | ◐ | ● |
-| Observability and product metrics | ○ | ◐ | ● |
+| Observability and product metrics | ◐ health check + external probe once live; cookieless analytics | ● + check history and Service status page | ● |
 
 </details>
 
@@ -222,6 +223,9 @@ If something important comes up, AppFootings proposes the related aspect at any 
 | many users, peaks, real time | NFRs, observability, performance tests |
 | behaviour to tune without releases | parameters and feature flags |
 | regulated sector | sector rules, stronger audit |
+| public pages for search engines | search-console setup and basic indexing checks |
+| ads, marketing trackers or profiling | a consent banner with equal accept and reject, a settings toggle, full consent management (designed now, inactive until used) |
+| a service for many users or customers | a platform admin console in the first development phase, not after launch |
 
 You can raise the level at any time. AppFootings lists what gets added and aligns it like any other change.
 
@@ -261,12 +265,15 @@ Every traceable item gets a short, stable ID: `F-` features, `R-` rules, `OP-` o
 
 A **traceability matrix** links each feature to its rules, screens, processes, parameters, plan, roadmap phase, tests and prompt. When `F-03` changes, its row tells you exactly what to revisit.
 
-### Project Register
+### Project Register (working rules)
 
-AppFootings keeps a small register as a working tool. It records:
+AppFootings keeps one small register as a working tool. It records:
 - the chosen level and the active triggers;
 - every document with its link, status and last change;
-- a **copies table** listing where content was duplicated by hand, such as screen thumbnails copied into processes or screens used in the prototype, so those copies get updated too.
+- a **copies table** listing where content was duplicated by hand, such as screen thumbnails copied into processes or screens used in the prototype, so those copies get updated too;
+- the project's **working rules**: the update order of its documents, where screen copies live inside the processes, and the counters that must match (processes, screens, features, open points).
+
+The register is created early as an **editable document** and linked from the project's persistent instructions. Instructions that are always loaded but can't be edited by the agent drift out of date; an editable register stays current, and the link makes sure it is read first.
 
 ### Coherence checks
 
@@ -279,6 +286,8 @@ At the end of each phase and after significant changes, AppFootings checks, amon
 - every state and transition exists in the domain model;
 - every default is a parameter with the same value;
 - every compliance requirement and NFR is designed and tested;
+- the register's counters match the documents;
+- the health check, the Service status page and consent (when they apply) are tested, and the admin console scope matches the product's traits;
 - in reverse mode, every as-is finding is resolved or explicitly accepted.
 
 ---
@@ -301,7 +310,7 @@ Ask AppFootings when you're stuck. It reads where the project stands and answers
 5. risk, testing the riskiest ideas with a small version first;
 6. everything else, deferred and named.
 
-It can produce a MoSCoW view of the first release.
+If the product runs as a service for many users, the admin console goes into the first release with the core flow: parameters, audit and support are needed from day one. It can produce a MoSCoW view of the first release.
 
 **"Which option should I choose?"** It compares 2–3 options, recommends one, and relies on proven patterns:
 - reversible decision → default + parameter;
@@ -310,7 +319,7 @@ It can produce a MoSCoW view of the first release.
 - silent consent where friction kills usage;
 - reuse validated business models before inventing new ones;
 - simplest first version, with the evolution written down;
-- every recurring cost needs a limit or a payer;
+- every recurring cost needs a limit or a payer, and free tiers have limits too (project caps, quotas, pauses after inactivity);
 - privacy by default.
 
 **Critic.** When a proposal contradicts an earlier decision, adds cost without a payer, adds friction to the core flow or creates a legal obligation, AppFootings says so plainly. Then it follows your call and records it.
@@ -339,7 +348,7 @@ Screens are drawn with the Visual guidelines, so the whole set looks like one pr
 
 ### A process with its screen sequence
 
-Each process lists actors, trigger, steps, variants and outcomes, then shows the **screen sequence**: numbered copies of the screens, with arrows labelled by the action that leads to the next one. The copies are recorded in the Project Register, so they get updated when the original screens change.
+Each process lists actors, trigger, steps, variants and outcomes, then shows the **screen sequence**: numbered copies of the screens, with arrows labelled by the action that leads to the next one. The copies are recorded in the Project Register (working rules), so they get updated when the original screens change.
 
 ![Process example](docs/images/example-process.png)
 
@@ -358,7 +367,7 @@ You can put it in front of a client, a partner or a few target users and watch t
 
 Try the LendLoop prototype: [`examples/lendloop/prototype/index.html`](examples/lendloop/prototype/index.html). It is a single self-contained HTML file: download it and open it in a browser. If GitHub Pages is enabled for this repository, it also works online at `/examples/lendloop/prototype/`.
 
-The prototype is regenerated whenever a screen or a process changes, like any other copy recorded in the Project Register.
+The prototype is regenerated whenever a screen or a process changes, like any other copy recorded in the Project Register (working rules).
 
 ---
 
@@ -393,9 +402,9 @@ The last phase turns the whole analysis into prompts. AppFootings asks which age
 | Prompt | Purpose |
 |---|---|
 | `PR-00` Context and rules | Becomes a permanent rules file (e.g. `CLAUDE.md` / `AGENTS.md`): product summary, glossary, roles, document links, ID scheme, "the Master wins", "never invent rules: ask or flag", definition of done |
-| `PR-01` Foundation | Stack, repo structure, environments, CI/CD, configuration and feature flags, audit logging, auth skeleton, observability |
+| `PR-01` Foundation | Stack, repo structure, environments, CI/CD, configuration and feature flags, audit logging, auth skeleton, observability (health check and probe, analytics behind one component) |
 | `PR-02` Design system | Visual guidelines as tokens and components with their states; accessibility baseline |
-| `PR-03…n` Feature modules | One per module, in roadmap and dependency order: scope (`F-`), entities and states, rules with defaults, screens, processes, permissions, notifications, parameters, integrations, compliance, NFRs, acceptance criteria, tests to pass, constraints |
+| `PR-03…n` Feature modules | One per module, in roadmap and dependency order (the admin console, when needed, in the first phase): scope (`F-`), entities and states, rules with defaults, screens, processes, permissions, notifications, parameters, integrations, compliance, NFRs, acceptance criteria, tests to pass, constraints |
 | `PR-last` Hardening | Full test plan, NFR and security checks, accessibility audit, fix list |
 
 Each prompt is **self-sufficient for its step**: it quotes the rules it needs instead of only linking to them. It still references IDs, so everything is traceable.
@@ -463,7 +472,7 @@ AppFootings is built for conversation. The fastest way to work is to use each Cl
 | **Chat** | Reviewing and editing the documents produced: mock-ups, processes, tables, prompts |
 | **Claude Code** | Reverse analysis of an existing repository, then implementation with the generated prompts |
 
-A typical rhythm: decide by voice, review in chat, build in Claude Code. The documents and the Project Register keep everything aligned across sessions.
+A typical rhythm: decide by voice, review in chat, build in Claude Code. The documents and the Project Register (working rules) keep everything aligned across sessions.
 
 ---
 

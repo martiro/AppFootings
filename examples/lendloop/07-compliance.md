@@ -29,7 +29,9 @@
 | LEG-05 | Age confirmation (18+) at sign-up | S-01 |
 | LEG-06 | Account deletion available inside the app | S-11 (R-02: blocked during active loans, with explanation) |
 | LEG-07 | Liability for damaged items: disclaimer in the terms | Open question for legal review |
+| LEG-08 | Cookieless analytics, no cookie banner at launch: **mandatory confirmation** by a privacy expert that no consent is needed in the target countries (in the EU, ePrivacy can cover device access other than cookies) | Solution design § 20; a consent banner is added if the expert says so |
 
 ## Open questions for a professional
 - LEG-07 liability wording.
+- LEG-08 cookieless analytics without consent.
 - Whether the Accessibility Act applies to a free community service.

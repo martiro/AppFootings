@@ -38,6 +38,11 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - The ID prefixes
 - The core rules, the change procedure and the advisor patterns (summarised in the README)
 - The implementation prompt set (PR-00, PR-01, PR-02, PR-03…n, PR-last)
+- The Project Register (working rules) wording: its name, the working-rules part (update order, where screen copies live, counters), and why it is an editable document linked from the persistent instructions
+- The health check, its external probe, the check history and the Service status page (levels, Phase 6 section 20, Phase 9, Phase 10)
+- Environments and service plan limits (Phase 9 sections 8 and 11, advisor "Costs must be covered")
+- Cookieless analytics and the triggers for search engines and for ads, trackers or profiling (Phase 6, Phase 7 ePrivacy, Phase 10)
+- The platform admin console trigger and its scope table (Phase 6 section 21, §9.2, Phase 11)
 - Install instructions and the skill folder name (also `skills` in `.claude-plugin/plugin.json`; the plugin descriptions follow the SKILL.md `description`)
 
 ### What must stay in sync in the example and the images
@@ -45,7 +50,9 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - The text in the images (in `make_images.py`) must match the example documents: S-02, S-04 and S-06 "What it covers" and "How it works", the P-03 header, steps, variants and screen sequence, and parameter defaults
 - The prototype paths (`PATHS` in `make_images.py`) must match P-03 steps and variants, and its hotspots must sit on the drawn buttons
 - The analysis loop animation (`LOOP_STEPS`) must follow SKILL.md §8 (check coherence, raise, decide, cascade, discoveries up, loop until stable), and its IDs (OP-12, OP-13, R-11, N-08, PAR-07, T-048) must match the alignment report image and the LendLoop README
-- Every example document starts with the project-grade header (version, date, status, purpose)
+- Every example document starts with the project-grade header (version, date, status, purpose), except the Project register (working rules), which is a working tool
+- The counters in the LendLoop Project register (working rules) match the Master feature list, the screen index, the process index and the open points
+- IDs PAR-07, T-048, R-11, N-08, OP-12 and OP-13 belong to the hypothetical change in the images: do not use them in the example documents
 - The document map in the images must match the SKILL.md hierarchy and level tables
 
 ## Conventions

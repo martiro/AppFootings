@@ -8,7 +8,7 @@
 > *Example excerpt: F-03 is complete; the other features are summarised.*
 
 ## 1. Purpose and scope
-See [Brief](01-brief.md). The first release covers neighbourhood groups, item catalogue, borrowing, loan lifecycle, chat and notifications.
+See [Brief](01-brief.md). The first release covers neighbourhood groups, item catalogue, borrowing, loan lifecycle, chat, notifications and the platform admin console.
 
 ## 2. Glossary
 | Term | Meaning |
@@ -40,6 +40,7 @@ Full matrix in [Solution design › Permissions](06-solution-design.md#2-roles-a
 | F-07 | Notifications | — | all |
 | F-08 | Group rules | S-10 | P-06 |
 | F-09 | Reliability record | S-07, S-11 | P-04 |
+| F-10 | Platform admin console | S-12, S-13 | P-07 |
 
 ## 5. Features
 
@@ -69,13 +70,14 @@ A member can belong to several groups. Joining is by invitation from any member,
 
 **Links:** S-02, S-04, S-05, S-07, S-08 · P-03 · E-03, E-04 · N-03, N-04, N-05
 
-### F-04 to F-09 (summary)
+### F-04 to F-10 (summary)
 - **F-04** Items have photo (optional, category icon if missing), category, description and lending notes.
 - **F-05** Loan states and reminders: see E-04. The owner confirms the return.
 - **F-06** Private chat between two members. Writing to a member you have no loan with requires an accepted chat invitation.
 - **F-07** Notifications: see N-01 to N-07.
 - **F-08** Group rules: maximum loan duration, who can invite. Every rule has a default.
 - **F-09** Reliability record: number of loans returned on time, visible to group members. No star ratings.
+- **F-10** Platform admin console, for platform admins (ROLE-PA), in the first release. It covers platform parameters, an immutable audit log of admin actions, escalated reports, product metrics, communications to members and a **Service status** page (current status, check history, "run check now"). **R-13** Admins see private content (a chat message) only when it has been reported, and every access is logged with the reason.
 
 ## 6. Cross-cutting rules
 - **History:** nothing is deleted. Requests and loans are cancelled and stay in the history, with who did what and when.

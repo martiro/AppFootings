@@ -9,6 +9,8 @@ LendLoop is a mobile app where neighbours lend tools and household items to each
 The analysis lives in `docs/analysis/`. When documents disagree, the higher one wins:
 1. Brief → 2. **Master (source of truth)** → 3. Visual guidelines, Mock-ups → 4. Processes, Solution design → 5. Compliance → 6. Architecture → 7. Test plan.
 
+Read the [Project register (working rules)](../00-project-register.md) first: it holds the document status, the copies table and the counters, and it is kept up to date as the documents change.
+
 ## Glossary
 Group, Item, Request, Loan, Owner, Borrower: see Master § 2. Owner and borrower are positions in a loan, not roles.
 

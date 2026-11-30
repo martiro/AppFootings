@@ -3,6 +3,20 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.1.0] - 2026-11-30
+### Added
+- Project Register renamed **Project Register (working rules)**: it also holds the project's update order, where screen copies live and the counters to keep aligned. It is created early as an editable document and linked from the project's persistent instructions.
+- Health check (always, once live): protected endpoint checking every internal component, external services reported separately, external synthetic probe. From Standard: check history with retention parameter and a Service status page in the admin console.
+- Environments and plan limits in Architecture: test and production once there are real users or data (staging at Complete), plan limits and inactivity pauses of every managed service recorded as constraints.
+- Cookieless analytics behind one component, with a mandatory privacy-expert confirmation in Compliance.
+- Triggers: public pages for search engines; ads, marketing trackers or profiling (consent banner); a service for many users (platform admin console in the first development phase, with a scope table driven by product traits).
+- Test derivation rules for the health check, the Service status page and consent; matching coherence checks.
+- LendLoop example: F-10 Platform admin console, health check, PAR-08, LEG-08, T-050 to T-052, register working rules. Reverse example: AS-09.
+
+### Changed
+- "Observability and product metrics" is now ◐ at Essential and ● at Standard.
+- Advisor: the admin console belongs with the core flow in the first release; free tiers have limits too.
+
 ## [1.0.0] - 2026-11-25
 ### Added
 - 11 phases with their deliverables, from Brief to implementation prompts.

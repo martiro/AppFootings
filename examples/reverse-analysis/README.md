@@ -30,7 +30,7 @@ Use AppFootings in reverse mode: analyse the code and the docs first.
 
 1. **Reconnaissance.** It reads the README, the tickets, the routes, the data migrations, the booking rules, the Stripe integration and the tests. It does not change any code.
 2. **As-is model.** It reconstructs the features, roles, entities and states, rules and candidate parameters. Every item is tagged with its provenance (`[code]`, `[docs]`, `[code+docs]`, `[user]`) and a confidence level.
-3. **Discrepancies and gaps.** It lists where the code and the documents disagree and what is missing, as findings AS-01 to AS-08.
+3. **Discrepancies and gaps.** It lists where the code and the documents disagree and what is missing, as findings AS-01 to AS-09.
 4. **As-is report.** See [00-as-is-report.md](00-as-is-report.md).
 5. **Phases with pre-filled drafts.** The user tells the story, which covers what the code cannot say: why the product exists, who it is for, the goals. Then the Brief comes out pre-filled. See [01-brief-prefilled.md](01-brief-prefilled.md). The other phases follow the same pattern.
 

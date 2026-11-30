@@ -77,6 +77,7 @@ Timetable → Class detail → Book → My bookings → Cancel. Login and Member
 | AS-06 | Personal data sent to an SMTP provider; no processor listed in the privacy notice | compliance | GDPR: list processor, check DPA |
 | AS-07 | Ticket #11 mentions a no-show penalty; nothing in code | missing rule | Open point |
 | AS-08 | Dates shown in three different formats across screens | UX consistency | Visual guidelines |
+| AS-09 | One Supabase project serves both development and the live gym, with no health check or monitoring | missing environments | Architecture: separate test and production, health check with an external probe |
 
 ## 7. Risks
 AS-05 (privilege escalation through the API) and AS-06 (GDPR) should be addressed before any new feature.

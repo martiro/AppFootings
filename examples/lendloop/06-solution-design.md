@@ -51,6 +51,8 @@ Check against the Master: R-07 → *Expired*; R-08 → *Cancelled* from *Pending
 | Change PAR-02 | — | ✓ own groups | — |
 | Change PAR-03 | — | — | ✓ |
 | Remove an item from the group | own items | ✓ (R-12, logged) | ✓ |
+| Read a reported chat message | — | — | ✓ (R-13, logged with reason) |
+| View Service status, run a check | — | — | ✓ |
 
 ## 3. Parametrisation
 | ID | Parameter | Level | Default | Range | Changed by | Used in |
@@ -61,15 +63,16 @@ Check against the Master: R-07 → *Expired*; R-08 → *Cancelled* from *Pending
 | PAR-04 | Return reminder | platform | 1 day before end | 0–3 days | Platform admin | N-06 |
 | PAR-05 | Overdue reminder interval | platform | 24 h | 12–72 h | Platform admin | N-07 |
 | PAR-06 | Max photos per item | platform | 5 | 1–10 | Platform admin | S-03 |
+| PAR-08 | Health-check results retention | platform | 90 days (daily rollups kept 2 years) | 30–365 days | Platform admin | S-13 |
 | FF-waitlist | Waiting list (future) | feature flag | off | on/off | Platform admin | — |
 
 Group parameters are explained with one discreet line under each field in S-10.
 
 ## 4–5. Modularity and integrations (summary)
-Pluggable push provider (INT-01) and map/geocoding provider (INT-02), each behind its own interface.
+Pluggable push provider (INT-01) and map/geocoding provider (INT-02), each behind its own interface. Cookieless analytics sits behind a single analytics component, so the provider can be replaced or switched off in one place.
 
 ## 6–7. Form factor and app type
-Mobile first. Cross-platform app (iOS and Android) from a single code base. A web version is not in scope for the first release.
+Mobile first. Cross-platform app (iOS and Android) from a single code base. A web version for members is not in scope for the first release; the platform admin console (F-10) is a desktop web app.
 
 ## 8. Audit and traceability
 Every state change of E-03 and E-04 is logged with actor, timestamp and before/after state. Group admins can see the history of their groups. Nothing is hard-deleted.
@@ -93,3 +96,29 @@ Exact address never shown before a loan is accepted. On account deletion, the na
 | NFR-02 | Request notification delivered in < 30 s (p95) |
 | NFR-03 | 99.5% monthly availability |
 | NFR-04 | 20,000 members, peaks of 50 requests/min at the weekend |
+
+## 20. Observability and product metrics
+**Health check.** A dedicated endpoint, called by an external synthetic probe every 5 minutes, which alerts the platform admins when it fails.
+
+| Component | Checked | Fails the main check |
+|---|---|---|
+| API and database (read and write) | yes | yes |
+| Authentication | yes | yes |
+| Object storage (item photos) | yes | yes |
+| Scheduler (request expiry, R-07) | yes | yes |
+| Push provider (INT-01), geocoding (INT-02) | yes, reported separately | no: reported as degraded |
+
+It returns per-component status and timings, exposes no data, requires a key and is rate limited.
+
+**Check history.** Every result is stored in a technical table (environment, timestamp, probe or manual, overall and per-component result, response time, error), kept for PAR-08 with daily rollups, and shown on S-13 Service status.
+
+**Analytics.** Cookieless, behind one component (section 4–5). No cookie banner at launch, subject to LEG-08. Product metrics: groups activated, first loan within 7 days, loans per active member.
+
+## 21. Platform admin console (F-10)
+| Product trait | LendLoop | Console scope |
+|---|---|---|
+| always | yes | platform parameters (section 3), immutable audit log of admin actions |
+| paid product | no | — |
+| gradual rollouts or beta groups | no (FF-waitlist is a simple on/off) | — |
+| several administrators | no, one platform admin team | — |
+| from Standard up | yes | product metrics, communications to members, escalated reports with privacy limits (R-13), Service status (S-13) |

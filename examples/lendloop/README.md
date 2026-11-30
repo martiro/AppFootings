@@ -8,14 +8,14 @@ The documents are deliberately shortened: each one shows its full structure, wit
 
 | # | Document | What to look at |
 |---|---|---|
-| 0 | [Project register](00-project-register.md) | Level, triggers, document status, copies table |
+| 0 | [Project register (working rules)](00-project-register.md) | Level, triggers, document status, copies table, working rules and counters |
 | 1 | [Brief](01-brief.md) | How the problem story becomes a structured brief |
 | 2 | [Master](02-master.md) | Feature list, the full F-03 section, open points, traceability row |
 | 3 | [Visual guidelines](03-visual-guidelines.md) | Base system, tokens, components |
 | 4 | [Mock-ups](04-mockups.md) | Screen index and the full S-02, S-04 and S-06 sections |
 | 5 | [Processes](05-processes.md) | Process index and the full P-03 section with screen sequence |
 | 5b | [Navigable prototype](prototype/index.html) | P-03 playable as a clickable preview of the app (download and open in a browser) |
-| 6 | [Solution design](06-solution-design.md) | States, permissions, parameters, notifications, NFRs |
+| 6 | [Solution design](06-solution-design.md) | States, permissions, parameters, notifications, NFRs, health check, admin console scope |
 | 7 | [Compliance](07-compliance.md) | GDPR, DSA, minors, app stores |
 | 8 | [Roadmap](08-roadmap.md) | Light roadmap (Standard level: no business model) |
 | 9 | [Architecture](09-architecture.md) | Stack, modules, diagrams |

@@ -1,6 +1,6 @@
-# LendLoop: Project register
+# LendLoop: Project register (working rules)
 
-Working tool maintained by AppFootings. Not a deliverable.
+Working tool maintained by AppFootings. Not a deliverable. It is an editable document, linked from the project's persistent instructions (the rules file from [PR-00](11-prompts/PR-00-context-and-rules.md)), so it is read first in every session.
 
 ## Project
 
@@ -9,23 +9,23 @@ Working tool maintained by AppFootings. Not a deliverable.
 | Project | LendLoop |
 | Level | **Standard** |
 | Reason | Several roles with hand-offs between people, personal and location data, user-generated content, no monetisation in the first release |
-| Active triggers | personal data → full GDPR + data lifecycle · several roles and hand-offs → permissions matrix + Processes · user-generated content (item photos, descriptions) → DSA notice and action · behaviour to tune without releases → parameters |
+| Active triggers | personal data → full GDPR + data lifecycle · several roles and hand-offs → permissions matrix + Processes · user-generated content (item photos, descriptions) → DSA notice and action · behaviour to tune without releases → parameters · service for many users → platform admin console (F-10) in phase 1 |
 
 ## Documents
 
 | Lvl | Document | Status | Last change |
 |---|---|---|---|
 | 0 | [Brief](01-brief.md) | validated | Scenario 3 added (group admin) |
-| 1 | [Master](02-master.md) | validated | OP-05 resolved → R-09 |
+| 1 | [Master](02-master.md) | validated | F-10 Platform admin console added |
 | 2 | [Visual guidelines](03-visual-guidelines.md) | validated | Semantic colours checked for contrast |
 | 2 | [Mock-ups](04-mockups.md) | validated | S-04 disabled state for R-09 |
 | 3 | [Processes](05-processes.md) | validated | P-03 variant 3c |
 | 3 | [Navigable prototype](prototype/index.html) | validated | P-03 main path and variant 3a playable |
-| 3 | [Solution design](06-solution-design.md) | validated | PAR-03 moved to platform level |
-| 4 | [Compliance](07-compliance.md) | draft | Waiting for legal review (LEG-07) |
-| 4 | [Roadmap](08-roadmap.md) | validated | Phase 2 scope |
-| 5 | [Architecture](09-architecture.md) | validated | ARC-03 push provider |
-| 6 | [Test plan](10-test-plan.md) | validated | T-030 to T-039 derived from P-03 |
+| 3 | [Solution design](06-solution-design.md) | validated | Health check, PAR-08, console scope |
+| 4 | [Compliance](07-compliance.md) | draft | Waiting for legal review (LEG-07, LEG-08) |
+| 4 | [Roadmap](08-roadmap.md) | validated | F-10 in phase 1 |
+| 5 | [Architecture](09-architecture.md) | validated | Test and production, health check, plan limits |
+| 6 | [Test plan](10-test-plan.md) | validated | T-050 to T-052 health check |
 | 7 | [Implementation prompts](11-prompts/) | draft | PR-05 generated |
 
 ## Copies table
@@ -42,7 +42,22 @@ Content duplicated by hand. When the original changes, update every copy.
 | S-08 Loan confirmed | P-03 screen sequence (5), P-04 screen sequence (1), prototype |
 | P-03 steps and variants | prototype (step panel) |
 | Master › feature list | Roadmap › phase tables |
-| Solution design › parameters table | PR-00 (parameter list), PR-05 (quoted values) |
+| Solution design › parameters table | PR-05 (quoted values) |
+
+## Working rules
+
+**Update order.** Master → Visual guidelines, Mock-ups → Processes, prototype, Solution design → Compliance, Roadmap → Architecture → Test plan → Prompts. Every change goes through the change procedure.
+
+**Screen copies.** In [Processes](05-processes.md), under each process, in the "Screen sequence" block: numbered copies in step order, each with the screen name and the steps covered, arrows labelled with the action, then a line of links to the originals. Every copy is listed in the copies table above.
+
+**Counters to keep aligned**
+
+| Counter | Value | Listed in |
+|---|---|---|
+| Features | 10 (F-01 to F-10) | Master › Feature list, Roadmap |
+| Screens | 13 (S-01 to S-13) | Mock-ups › Screen index |
+| Processes | 7 (P-01 to P-07) | Processes › Process index |
+| Open points | 2 open, 2 resolved | Master › Open points |
 
 ## ID prefixes in use
 

@@ -20,6 +20,8 @@ Form factor: mobile first (phones, portrait). Style: [Visual guidelines](03-visu
 | S-09 | Chat | Chat | F-06 |
 | S-10 | Group settings | Groups | F-02, F-08 |
 | S-11 | Profile | Account | F-01, F-09 |
+| S-12 | Admin console (desktop web) | Platform | F-10 |
+| S-13 | Service status (desktop web) | Platform | F-10 |
 
 ---
 

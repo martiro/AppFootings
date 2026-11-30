@@ -42,4 +42,4 @@ Free for the first release. Possible later: sponsored local shops, paid features
 Payments and deposits, rentals between strangers, delivery, insurance.
 
 ## 9. Proposed level
-**Standard**. Rationale and triggers in the [Project register](00-project-register.md).
+**Standard**. Rationale and triggers in the [Project register (working rules)](00-project-register.md).
