@@ -3,6 +3,18 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.2.0] - 2026-12-02
+### Added
+- **Navigation and reachability** (always; depth by level): usage columns in the Master feature list (roles, frequency, situation, external entry); a **navigation map** as the first section of the Mock-ups (primary navigation, feature placement, reachability of frequent tasks, role differences, entry points from outside, global elements, navigation diagram); processes start from an entry point; the prototype implements the primary navigation. New level row "Mock-ups › navigation map".
+- **Multi-context visibility** trigger: when a user belongs to several instances of the same kind of entity, a visibility matrix in the Master with the new **VIS-** prefix (Aggregated, Unified with filter, Segregated), plus current context, context switcher, actions, roles, notifications, settings, search, badges, privacy across contexts and edge cases. Linked from Solution design (permissions, parameters, notifications, multi-tenancy, NFRs).
+- Test derivation rules, coherence checks and advisor patterns for both; reverse analysis reconstructs the navigation map and multi-context support, and flags findings.
+- LendLoop example: usage columns, VIS-01 to VIS-05 and R-14, navigation map, P-03 entry point and context, T-053 to T-055; the prototype's tab bar and group selector are clickable. Reverse example: AS-10.
+
+### Changed
+- §0 Mindset lists information architecture, navigation and multi-context patterns among the conventions the analyst knows.
+- Master outline: new section 6 "Multi-context visibility"; later sections renumbered.
+- Phases at a glance: Mock-ups and Processes lines.
+
 ## [1.1.0] - 2026-11-30
 ### Added
 - Project Register renamed **Project Register (working rules)**: it also holds the project's update order, where screen copies live and the counters to keep aligned. It is created early as an editable document and linked from the project's persistent instructions.

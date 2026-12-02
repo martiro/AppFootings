@@ -9,23 +9,23 @@ Working tool maintained by AppFootings. Not a deliverable. It is an editable doc
 | Project | LendLoop |
 | Level | **Standard** |
 | Reason | Several roles with hand-offs between people, personal and location data, user-generated content, no monetisation in the first release |
-| Active triggers | personal data → full GDPR + data lifecycle · several roles and hand-offs → permissions matrix + Processes · user-generated content (item photos, descriptions) → DSA notice and action · behaviour to tune without releases → parameters · service for many users → platform admin console (F-10) in phase 1 |
+| Active triggers | personal data → full GDPR + data lifecycle · several roles and hand-offs → permissions matrix + Processes · user-generated content (item photos, descriptions) → DSA notice and action · behaviour to tune without releases → parameters · service for many users → platform admin console (F-10) in phase 1 · members in several groups → visibility matrix (VIS-01 to VIS-05), group selector as context switcher |
 
 ## Documents
 
 | Lvl | Document | Status | Last change |
 |---|---|---|---|
 | 0 | [Brief](01-brief.md) | validated | Scenario 3 added (group admin) |
-| 1 | [Master](02-master.md) | validated | F-10 Platform admin console added |
+| 1 | [Master](02-master.md) | validated | Usage columns in the feature list; Multi-context visibility (VIS-01 to VIS-05, R-14) |
 | 2 | [Visual guidelines](03-visual-guidelines.md) | validated | Semantic colours checked for contrast |
-| 2 | [Mock-ups](04-mockups.md) | validated | S-04 disabled state for R-09 |
-| 3 | [Processes](05-processes.md) | validated | P-03 variant 3c |
-| 3 | [Navigable prototype](prototype/index.html) | validated | P-03 main path and variant 3a playable |
-| 3 | [Solution design](06-solution-design.md) | validated | Health check, PAR-08, console scope |
+| 2 | [Mock-ups](04-mockups.md) | validated | Navigation map; S-02 and S-06 cite VIS- |
+| 3 | [Processes](05-processes.md) | validated | P-03 entry point and group context |
+| 3 | [Navigable prototype](prototype/index.html) | validated | P-03 main path and variant 3a playable; tab bar and group selector clickable |
+| 3 | [Solution design](06-solution-design.md) | validated | Multi-tenancy, permissions and notifications linked to VIS- |
 | 4 | [Compliance](07-compliance.md) | draft | Waiting for legal review (LEG-07, LEG-08) |
 | 4 | [Roadmap](08-roadmap.md) | validated | F-10 in phase 1 |
 | 5 | [Architecture](09-architecture.md) | validated | Test and production, health check, plan limits |
-| 6 | [Test plan](10-test-plan.md) | validated | T-050 to T-052 health check |
+| 6 | [Test plan](10-test-plan.md) | validated | T-053 to T-055 navigation and visibility |
 | 7 | [Implementation prompts](11-prompts/) | draft | PR-05 generated |
 
 ## Copies table
@@ -34,13 +34,14 @@ Content duplicated by hand. When the original changes, update every copy.
 
 | Original | Copies |
 |---|---|
-| S-02 Nearby items | P-03 screen sequence (1), prototype |
+| S-02 Nearby items | P-03 screen sequence (1), prototype (also with the group selector open) |
 | S-04 Item detail | P-03 screen sequence (2), prototype |
 | S-05 Borrow request | P-03 screen sequence (3), prototype |
-| S-06 My loans | prototype (variant 3a, "Declined" state) |
+| S-06 My loans | prototype (tab bar target, and variant 3a "Declined" state) |
 | S-07 Owner requests | P-03 screen sequence (4), P-05 screen sequence (2), prototype |
 | S-08 Loan confirmed | P-03 screen sequence (5), P-04 screen sequence (1), prototype |
 | P-03 steps and variants | prototype (step panel) |
+| Mock-ups › navigation map (tab bar, group selector) | prototype (tab bar and selector hotspots) |
 | Master › feature list | Roadmap › phase tables |
 | Solution design › parameters table | PR-05 (quoted values) |
 
@@ -58,7 +59,8 @@ Content duplicated by hand. When the original changes, update every copy.
 | Screens | 13 (S-01 to S-13) | Mock-ups › Screen index |
 | Processes | 7 (P-01 to P-07) | Processes › Process index |
 | Open points | 2 open, 2 resolved | Master › Open points |
+| Visibility entries | 5 (VIS-01 to VIS-05) | Master › Multi-context visibility, Mock-ups (S-02, S-06) |
 
 ## ID prefixes in use
 
-F, R, OP, ROLE, E, S, P, PAR, N, NFR, INT, LEG, ARC, T, PR
+F, R, OP, VIS, ROLE, E, S, P, PAR, N, NFR, INT, LEG, ARC, T, PR

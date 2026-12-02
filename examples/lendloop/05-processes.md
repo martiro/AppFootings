@@ -27,6 +27,10 @@
 |---|---|---|---|---|
 | Borrower, Owner | Borrower needs an item | Both in the same neighbourhood group; borrower has no overdue loan (R-09) | R-05, R-06, R-07, R-08, R-09 | N-03, N-04, N-05 |
 
+**Entry point:** the Nearby tab (S-02), or a shared item link straight to S-04 ([navigation map](04-mockups.md#navigation-map)). The owner joins from N-03.
+
+**Context:** the process runs in the group of the selected item: the groups that borrower and owner share, where R-05 applies the highest maximum. The S-02 list follows the group filter (VIS-01). Switching group midway does not affect a request already sent: it stays in My loans (VIS-02). If either member leaves the only group they share while the request is pending, R-14 cancels it.
+
 ### Steps
 1. The borrower finds the item in the nearby list (S-02), opens it (S-04) and checks the availability strip.
 2. The borrower chooses dates, up to the maximum in PAR-02, and sends the request (S-05). The request is now *Pending*.

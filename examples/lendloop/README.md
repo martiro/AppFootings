@@ -10,16 +10,16 @@ The documents are deliberately shortened: each one shows its full structure, wit
 |---|---|---|
 | 0 | [Project register (working rules)](00-project-register.md) | Level, triggers, document status, copies table, working rules and counters |
 | 1 | [Brief](01-brief.md) | How the problem story becomes a structured brief |
-| 2 | [Master](02-master.md) | Feature list, the full F-03 section, open points, traceability row |
+| 2 | [Master](02-master.md) | Feature list with usage columns, the full F-03 section, the multi-context visibility matrix, open points, traceability row |
 | 3 | [Visual guidelines](03-visual-guidelines.md) | Base system, tokens, components |
-| 4 | [Mock-ups](04-mockups.md) | Screen index and the full S-02, S-04 and S-06 sections |
+| 4 | [Mock-ups](04-mockups.md) | Navigation map, screen index and the full S-02, S-04 and S-06 sections |
 | 5 | [Processes](05-processes.md) | Process index and the full P-03 section with screen sequence |
-| 5b | [Navigable prototype](prototype/index.html) | P-03 playable as a clickable preview of the app (download and open in a browser) |
+| 5b | [Navigable prototype](prototype/index.html) | P-03 playable as a clickable preview of the app, with a working tab bar and group selector (download and open in a browser) |
 | 6 | [Solution design](06-solution-design.md) | States, permissions, parameters, notifications, NFRs, health check, admin console scope |
 | 7 | [Compliance](07-compliance.md) | GDPR, DSA, minors, app stores |
 | 8 | [Roadmap](08-roadmap.md) | Light roadmap (Standard level: no business model) |
 | 9 | [Architecture](09-architecture.md) | Stack, modules, diagrams |
-| 10 | [Test plan](10-test-plan.md) | Tests derived from P-03 and its rules |
+| 10 | [Test plan](10-test-plan.md) | Tests derived from P-03 and its rules, the navigation map and the visibility matrix |
 | 11 | [Implementation prompts](11-prompts/) | PR-00 context and rules, PR-05 Borrowing |
 
 ## Follow one feature end to end
@@ -28,13 +28,15 @@ The documents are deliberately shortened: each one shows its full structure, wit
 |---|---|
 | Scenario | Brief › scenario 1 |
 | Rules | Master › F-03 › R-05, R-06, R-07, R-08, R-09 |
+| Navigation | Mock-ups › Navigation map (2 taps to the request form) |
+| Visibility | Master › Multi-context visibility › VIS-01, VIS-02 |
 | Screens | Mock-ups › S-02, S-04, S-05, S-07, S-08 |
 | Preview | Navigable prototype › P-03 |
 | Process | Processes › P-03 |
 | States | Solution design › E-03 Request, E-04 Loan |
 | Parameters | Solution design › PAR-02, PAR-03 |
 | Notifications | Solution design › N-03, N-04, N-05 |
-| Tests | Test plan › T-030 to T-039 |
+| Tests | Test plan › T-030 to T-039, T-053 |
 | Build | Prompts › PR-05 Borrowing |
 
 ## A change, end to end

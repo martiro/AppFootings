@@ -15,7 +15,7 @@ Read the [Project register (working rules)](../00-project-register.md) first: it
 Group, Item, Request, Loan, Owner, Borrower: see Master § 2. Owner and borrower are positions in a loan, not roles.
 
 ## IDs
-Requirements use stable IDs: F (feature), R (rule), S (screen), P (process), E (entity), PAR (parameter), N (notification), NFR, LEG, ARC, T (test). Reference them in commit messages, code comments on business rules, and test names (`T-031 rejects loans longer than PAR-02`).
+Requirements use stable IDs: F (feature), R (rule), VIS (visibility across groups), S (screen), P (process), E (entity), PAR (parameter), N (notification), NFR, LEG, ARC, T (test). Reference them in commit messages, code comments on business rules, and test names (`T-031 rejects loans longer than PAR-02`).
 
 ## Working rules
 - **Do not invent business rules.** If something is missing or ambiguous, stop and list the question with the related IDs.

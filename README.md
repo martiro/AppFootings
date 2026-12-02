@@ -85,7 +85,7 @@ AppFootings works like a senior analyst who brings three competences. It does no
 | Competence | What it means |
 |---|---|
 | **Functional analyst first** | Goals, rules, edge cases, responsibilities. Technical knowledge (feasibility, cost, security, performance) comes in when it changes a decision, not before |
-| **Web and mobile product expert** | Knows the conventions users expect because they are de facto standards: sign-in, navigation, empty and error states, notifications, account deletion, offline, accessibility, store rules. Also knows what an app needs to run well in production. It proposes these as defaults so you don't have to remember them |
+| **Web and mobile product expert** | Knows the conventions users expect because they are de facto standards: sign-in, navigation patterns and menu structure, users who belong to several groups or workspaces, empty and error states, notifications, account deletion, offline, accessibility, store rules. Also knows what an app needs to run well in production. It proposes these as defaults so you don't have to remember them |
 | **Domain expert, by research** | Researches the subject of your app on the web: how the activity works, its rules and regulations, comparable products and their models. It uses this to sharpen its questions and proposals, cites its sources, and marks everything as a proposal for you to confirm |
 
 How deep it goes depends on the level you choose:
@@ -108,16 +108,16 @@ Reads your code, documents and tickets, and reconstructs what the solution alrea
 You tell the story of the problem, ideally by voice, and AppFootings asks targeted questions while it researches the domain. The Brief covers the problem, users and primary target, scenarios, alternatives, goals, constraints, business intent, out of scope and the proposed level.
 
 **2. Functional analysis → Master**
-Defines what the solution does, feature by feature, with rules, edge cases and defaults. It holds the glossary, the roles and the open points. **It is the source of truth:** every other document derives from it.
+Defines what the solution does, feature by feature, with rules, edge cases and defaults. For each feature it also records who uses it, how often, in which situation and whether it must be reachable from outside the app: the inputs for the navigation. When users can belong to several groups, workspaces or accounts, it adds a **visibility matrix** (`VIS-`). It holds the glossary, the roles and the open points. **It is the source of truth:** every other document derives from it.
 
 **3. Visual language → Visual guidelines**
 Fixes the style before any screen is drawn: base system, palette, typography, spacing, components and their states, motion, copy and accessibility. AppFootings helps you set it up from reference apps you like and recommends design tools.
 
 **4. User experience → Mock-ups**
-One section per screen: the drawing, *What it covers* (features, rules and parameters by ID) and *How it works* (interactions, states, edge cases). It makes the analysis tangible and tests the Master against real screens.
+Starts with a **navigation map**: the primary navigation, where each feature lives, how many steps the frequent tasks take, what each role sees, the entry points from notifications and links, and the context switcher when there is one. Then one section per screen: the drawing, *What it covers* (features, rules, parameters and visibility decisions by ID) and *How it works* (where the screen sits in the navigation, interactions, states, edge cases). It makes the analysis tangible and tests the Master against real screens.
 
 **5. Flows → Processes + navigable prototype**
-Describes each end-to-end flow step by step: actors, trigger, steps, variants, outcomes and the screen sequence. It then links the mock-ups into a **clickable prototype** that plays those flows, so anyone can try the app before it exists.
+Describes each end-to-end flow step by step, from a real entry point of the navigation: actors, trigger, steps, variants, outcomes and the screen sequence. It then links the mock-ups into a **clickable prototype** that plays those flows, with a working tab bar or menu, so anyone can try the app before it exists.
 
 **6. Solution design → Solution design**
 Decides how the solution is structured:
@@ -138,7 +138,7 @@ Defines segments, plans and limits, pricing logic, cost drivers, comparable mode
 Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams. Test and production are separate as soon as there are real users or data (plus staging at Complete), and the plan limits of every managed service, free or paid, are recorded as constraints.
 
 **10. Verification → Test plan**
-Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit) and, when trackers are planned, consent.
+Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit), the navigation map (every feature reachable, frequent tasks within their steps, entry points, role differences; from Standard, a short usability test with target users), the visibility matrix (no leak between contexts) and, when trackers are planned, consent.
 
 **11. Hand-off → Implementation prompts**
 A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team.
@@ -168,6 +168,7 @@ Not every project needs everything. After the Brief, AppFootings proposes a leve
 | Master | ● | ● | ● |
 | Visual guidelines | ◐ existing base + tweaks | ● | ● full design system |
 | Mock-ups | ◐ key screens | ● all screens | ● all screens + states |
+| Mock-ups › navigation map | ◐ primary navigation and placement of the main features | ● full map: reachability of frequent tasks, role differences, entry points | ● as Standard + navigation usability validation |
 | Processes | ○ | ● main processes | ● all, with variants |
 | Navigable prototype | ◐ main flow, linked straight from the mock-ups | ● main processes | ● all processes and variants |
 | Solution design | ● subset | ● | ● |
@@ -226,6 +227,7 @@ If something important comes up, AppFootings proposes the related aspect at any 
 | public pages for search engines | search-console setup and basic indexing checks |
 | ads, marketing trackers or profiling | a consent banner with equal accept and reject, a settings toggle, full consent management (designed now, inactive until used) |
 | a service for many users or customers | a platform admin console in the first development phase, not after launch |
+| users who belong to several groups, workspaces, projects or accounts that work the same way | a visibility matrix in the Master, a context switcher in the navigation map, and context-aware notifications, settings, permissions and search |
 
 You can raise the level at any time. AppFootings lists what gets added and aligns it like any other change.
 
@@ -261,7 +263,7 @@ The alignment report as it looks halfway through the loop above, while the disco
 
 ### Stable IDs and traceability
 
-Every traceable item gets a short, stable ID: `F-` features, `R-` rules, `OP-` open points, `ROLE-` roles, `S-` screens, `P-` processes, `E-` entities, `PAR-` parameters, `N-` notifications, `NFR-`, `INT-`, `LEG-`, `ARC-`, `T-` tests, `PR-` prompts, and `AS-` as-is findings in reverse mode.
+Every traceable item gets a short, stable ID: `F-` features, `R-` rules, `OP-` open points, `VIS-` visibility decisions across contexts, `ROLE-` roles, `S-` screens, `P-` processes, `E-` entities, `PAR-` parameters, `N-` notifications, `NFR-`, `INT-`, `LEG-`, `ARC-`, `T-` tests, `PR-` prompts, and `AS-` as-is findings in reverse mode.
 
 A **traceability matrix** links each feature to its rules, screens, processes, parameters, plan, roadmap phase, tests and prompt. When `F-03` changes, its row tells you exactly what to revisit.
 
@@ -282,6 +284,8 @@ At the end of each phase and after significant changes, AppFootings checks, amon
 - indexes match their sections;
 - every screen a process references exists;
 - every hotspot in the prototype leads where the process says;
+- every feature has a place in the navigation map and no screen is an orphan;
+- every list or figure that spans several contexts has a visibility decision, and none leaks data across contexts;
 - every role and action pair is allowed in the permissions matrix;
 - every state and transition exists in the domain model;
 - every default is a parameter with the same value;
@@ -320,7 +324,9 @@ If the product runs as a service for many users, the admin console goes into the
 - reuse validated business models before inventing new ones;
 - simplest first version, with the evolution written down;
 - every recurring cost needs a limit or a payer, and free tiers have limits too (project caps, quotas, pauses after inactivity);
-- privacy by default.
+- privacy by default;
+- frequent tasks first, grouped by user intent, with few primary navigation items; hide what a role can never do, disable with a reason what it could do under other conditions;
+- across contexts: combine what is personal, keep shared work inside its context, always show where an item comes from, combine only comparable figures, and make a single context feel like no context.
 
 **Critic.** When a proposal contradicts an earlier decision, adds cost without a payer, adds friction to the core flow or creates a legal obligation, AppFootings says so plainly. Then it follows your call and records it.
 
@@ -335,6 +341,10 @@ The complete worked example is in [`examples/lendloop/`](examples/lendloop/). It
 There is also a [reverse analysis example](examples/reverse-analysis/) that starts from a project already under way.
 
 ### Mock-ups
+
+The Mock-ups start with a **navigation map**, before any screen is drawn. An analysis can specify every feature and still ignore how users reach them; the map decides it explicitly: what sits in the bottom bar, what is one tap away, what each role sees, which screen each notification opens. In LendLoop, borrowing (the most frequent task) is two taps from the start screen, and group admins get their extra entries inside the group, not in the main bar.
+
+LendLoop members belong to several neighbourhood groups, so the Master also has a **visibility matrix**. For each list or figure it decides whether it is *aggregated* across groups (my loans), *unified with a filter* (nearby items, filtered by group) or *segregated* in the current group (group rules). Without it, each screen makes its own choice, and the app becomes inconsistent or shows one group's data to another.
 
 Each screen gets its own section. Next to the drawing there are two short texts:
 - ***What it covers*** links the screen to features, rules and parameters by ID;
@@ -358,6 +368,7 @@ Each process lists actors, trigger, steps, variants and outcomes, then shows the
 
 Mock-ups and processes come together in a **clickable preview of the app**. AppFootings links the screens along each process:
 - buttons and list items become hotspots that lead to the next screen;
+- the primary navigation (the tab bar or menu) works as in the navigation map;
 - a side panel follows the steps and shows who is acting, switching role when the process hands over, for example from borrower to owner;
 - variants can be played as alternative paths.
 
@@ -376,8 +387,8 @@ The prototype is regenerated whenever a screen or a process changes, like any ot
 Already building, and realised you are not following an organised process? You don't have to start over. In **reverse mode**, AppFootings begins by reading what exists, then runs the normal phases from pre-filled drafts.
 
 1. **Reconnaissance.** It reads documents, tickets, routes and screens, API endpoints, data models and migrations, permission checks, configuration, integrations and tests. It does not change any code.
-2. **As-is model.** It reconstructs features, roles, entities and states, rules, hard-coded values that should become parameters, screens and stack. Every item is tagged with its provenance (`[code]`, `[docs]`, `[code+docs]`, `[user]`) and a confidence level.
-3. **Discrepancies and gaps** (`AS-` findings). Code and documents that disagree, unfinished features, missing rules, security and compliance red flags.
+2. **As-is model.** It reconstructs features, roles, entities and states, rules, hard-coded values that should become parameters, screens, the navigation map (from routes and menus), any support for users in several groups or workspaces, and the stack. Every item is tagged with its provenance (`[code]`, `[docs]`, `[code+docs]`, `[user]`) and a confidence level.
+3. **Discrepancies and gaps** (`AS-` findings). Code and documents that disagree, unfinished features, missing rules, security and compliance red flags, features no menu leads to, buried frequent tasks, and views that leak data across contexts.
 4. **As-is report.** The starting point, with the questions only you can answer.
 5. **Phases with pre-filled drafts.** You still tell the story: why the product exists, who it is for, the goals. Everything else starts pre-filled. Decisions that change existing behaviour are marked *change vs as-is*.
 6. **Change prompts.** The implementation prompts describe changes to the existing code: current behaviour, target behaviour, areas affected and the regression tests to keep green.

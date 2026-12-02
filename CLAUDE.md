@@ -43,15 +43,18 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - Environments and service plan limits (Phase 9 sections 8 and 11, advisor "Costs must be covered")
 - Cookieless analytics and the triggers for search engines and for ads, trackers or profiling (Phase 6, Phase 7 ePrivacy, Phase 10)
 - The platform admin console trigger and its scope table (Phase 6 section 21, §9.2, Phase 11)
+- Navigation and reachability: always this term, never "accessibility" (which means WCAG). The usage columns of the Master feature list, the navigation map as the first section of the Mock-ups (Phase 4), its level row in §5.2, its test rules (Phase 10), coherence checks (§7) and advisor patterns (§9.3)
+- Multi-context visibility: the trigger (§5.3), the VIS- prefix (§4), the visibility matrix and its three strategies (Aggregated, Unified with filter, Segregated) in the Master, their test rules, coherence checks and advisor patterns
 - Install instructions and the skill folder name (also `skills` in `.claude-plugin/plugin.json`; the plugin descriptions follow the SKILL.md `description`)
 
 ### What must stay in sync in the example and the images
 - IDs, values and wording in `examples/lendloop/` must match each other (see its README, "Follow one feature end to end")
 - The text in the images (in `make_images.py`) must match the example documents: S-02, S-04 and S-06 "What it covers" and "How it works", the P-03 header, steps, variants and screen sequence, and parameter defaults
-- The prototype paths (`PATHS` in `make_images.py`) must match P-03 steps and variants, and its hotspots must sit on the drawn buttons
+- The prototype paths (`PATHS` in `make_images.py`) must match P-03 steps and variants, and its hotspots must sit on the drawn buttons. The tab bar and group selector hotspots (`NAV_HOT`) must match the LendLoop navigation map
 - The analysis loop animation (`LOOP_STEPS`) must follow SKILL.md §8 (check coherence, raise, decide, cascade, discoveries up, loop until stable), and its IDs (OP-12, OP-13, R-11, N-08, PAR-07, T-048) must match the alignment report image and the LendLoop README
 - Every example document starts with the project-grade header (version, date, status, purpose), except the Project register (working rules), which is a working tool
 - The counters in the LendLoop Project register (working rules) match the Master feature list, the screen index, the process index and the open points
+- VIS-01 to VIS-05 in the LendLoop Master must match the Mock-ups (S-02, S-06 and the navigation map), Processes (P-03), Solution design (sections 2, 3, 11, 13), the Test plan (T-053 to T-055) and the gallery image ("What it covers")
 - IDs PAR-07, T-048, R-11, N-08, OP-12 and OP-13 belong to the hypothetical change in the images: do not use them in the example documents
 - The document map in the images must match the SKILL.md hierarchy and level tables
 
@@ -60,7 +63,7 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - Names: product **AppFootings**; skill and folder `app-footings` (lowercase, hyphens).
 - The `description` in the SKILL.md frontmatter is short (under ~200 characters) and says when to use the skill. Keep only `name` and `description` in the frontmatter.
 - The example is fictional and generic. Do not add real projects, people or brands.
-- Images: run `python3 scripts/make_images.py` (needs `rsvg-convert` for PNGs). Do not commit hand-edited PNGs.
+- Images: run `python3 scripts/make_images.py` (needs `rsvg-convert` for PNGs; on Windows set `PYTHONUTF8=1`). Do not commit hand-edited PNGs.
 
 ## Hero image and social preview
 `hero()` in `make_images.py` draws the image at the top of the README and `docs/images/social-preview.png` (1280×640). GitHub does not read the social preview from the repository: upload it by hand in **Settings → General → Social preview** whenever it changes. Its piers must list the same deliverables as the SKILL.md hierarchy. Business & roadmap and the As-is report are deliberately left out, as separate or optional tracks.

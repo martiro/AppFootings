@@ -29,18 +29,20 @@ See [Brief](01-brief.md). The first release covers neighbourhood groups, item ca
 Full matrix in [Solution design › Permissions](06-solution-design.md#2-roles-and-permissions).
 
 ## 4. Feature list
-| ID | Feature | Screens | Processes |
-|---|---|---|---|
-| F-01 | Account and profile | S-01, S-11 | — |
-| F-02 | Neighbourhood groups | S-10 | P-01 |
-| F-03 | **Borrow an item** | S-02, S-04, S-05, S-07, S-08 | P-03 |
-| F-04 | Lend an item (catalogue) | S-03, S-04 | P-02 |
-| F-05 | Loan lifecycle | S-06, S-08 | P-04, P-05 |
-| F-06 | Chat | S-09 | P-03 (step 4) |
-| F-07 | Notifications | — | all |
-| F-08 | Group rules | S-10 | P-06 |
-| F-09 | Reliability record | S-07, S-11 | P-04 |
-| F-10 | Platform admin console | S-12, S-13 | P-07 |
+Usage columns feed the [navigation map](04-mockups.md#navigation-map). MB = member, GA = group admin, PA = platform admin.
+
+| ID | Feature | Roles | Frequency | Situation | External entry | Screens | Processes |
+|---|---|---|---|---|---|---|---|
+| F-01 | Account and profile | MB, GA | occasional | standalone | — | S-01, S-11 | — |
+| F-02 | Neighbourhood groups | MB, GA | rare | standalone | invitation link | S-10 | P-01 |
+| F-03 | **Borrow an item** | MB, GA | weekly | standalone | shared item link; N-03 for the owner | S-02, S-04, S-05, S-07, S-08 | P-03 |
+| F-04 | Lend an item (catalogue) | MB, GA | occasional | standalone | — | S-03, S-04 | P-02 |
+| F-05 | Loan lifecycle | MB, GA | weekly; daily during a loan | follows F-03 | N-05, N-06, N-07 | S-06, S-08 | P-04, P-05 |
+| F-06 | Chat | MB, GA | daily during a loan | step inside F-03 and F-05, or standalone | N-04 | S-09 | P-03 (step 4) |
+| F-07 | Notifications | MB, GA | — | inside every flow | — | S-11 (opt-outs) | all |
+| F-08 | Group rules | GA edits, MB reads | rare | standalone | — | S-10 | P-06 |
+| F-09 | Reliability record | MB, GA | occasional | step inside F-03 (owner checks the borrower) | — | S-07, S-11 | P-04 |
+| F-10 | Platform admin console | PA | daily | standalone | probe alert email | S-12, S-13 | P-07 |
 
 ## 5. Features
 
@@ -48,7 +50,7 @@ Full matrix in [Solution design › Permissions](06-solution-design.md#2-roles-a
 Sign-up by email or phone, name, photo, approximate address used only to compute distances. Account deletion blocked while the user has an active loan (R-02).
 
 ### F-02 Neighbourhood groups (summary)
-A member can belong to several groups. Joining is by invitation from any member, confirmed by a group admin (R-03).
+A member can belong to several groups; what they see across groups is decided in section 6 (VIS-01 to VIS-05, R-14). Joining is by invitation from any member, confirmed by a group admin (R-03).
 
 ### F-03 Borrow an item
 
@@ -79,15 +81,41 @@ A member can belong to several groups. Joining is by invitation from any member,
 - **F-09** Reliability record: number of loans returned on time, visible to group members. No star ratings.
 - **F-10** Platform admin console, for platform admins (ROLE-PA), in the first release. It covers platform parameters, an immutable audit log of admin actions, escalated reports, product metrics, communications to members and a **Service status** page (current status, check history, "run check now"). **R-13** Admins see private content (a chat message) only when it has been reported, and every access is logged with the reason.
 
-## 6. Cross-cutting rules
+## 6. Multi-context visibility
+Trigger: a member can belong to several neighbourhood groups that work the same way (F-02).
+
+### Visibility matrix
+| ID | Information | Strategy | Default | Reason |
+|---|---|---|---|---|
+| VIS-01 | Nearby items (S-02) | Unified with filter | Filter = current group. "All my groups" shows every item with its group label | Members borrow from any of their groups (R-05 covers items shared in several groups); one group at a time keeps the list short |
+| VIS-02 | My loans and requests (S-06) | Aggregated | One personal list across all groups; the group is shown in the loan detail (S-08) | Personal overview: the counterpart's name already identifies the loan |
+| VIS-03 | Group rules and settings (S-10) | Segregated | Current group only | Shared work of one group |
+| VIS-04 | Chat conversations (S-09) | Unified with filter | Filter = all groups; each conversation shows the group of its loan or item | Conversations are personal, but the label says which neighbourhood they belong to |
+| VIS-05 | Reliability record (S-07, S-11) | Aggregated | Totals across groups only | Same unit everywhere (loans returned on time). It never shows in which groups the loans happened, so one group learns nothing about another |
+
+### Decisions
+- **Current group.** The one selected in the group selector on S-02, always shown there. At start: the last used group; on first launch, the first group joined.
+- **Context switcher.** The group selector on S-02 (see the [navigation map](04-mockups.md#navigation-map)). Switching changes the S-02 list and the group that "Group settings" opens. My loans, Chat and Profile do not change.
+- **Actions with context.** Add item (S-03): "Visible in" preselects the current group; the owner can tick other groups before saving. A request belongs to the groups that borrower and owner share; R-05 applies.
+- **Roles per group.** ROLE-GA is held per group: the same person can be admin of one group and a plain member of another. Rules, invitations and item removal are checked in the group concerned.
+- **Notifications.** Every group notifies; each notification names the group of its item or loan. Muting a single group is a future evolution.
+- **Settings.** The search radius (PAR-01) is per member; the maximum loan duration (PAR-02) is per group.
+- **Search.** Within the current filter of S-02 (VIS-01).
+- **Badges.** The My loans and Chat tab badges count across all groups.
+- **Privacy across groups.** "All my groups" shows only items from groups the member belongs to and in which the owner made the item visible.
+- **Edge cases.** One group: the selector shows the group name, and "All my groups" is hidden. Many groups: the selector lists the last used first, then alphabetical. An empty group: the S-02 empty state. Leaving or being removed from a group: **R-14** pending requests that exist only through that group are cancelled (N-05); active loans continue until returned; the member's items stop being visible in that group; past loans stay in the history.
+
+## 7. Cross-cutting rules
 - **History:** nothing is deleted. Requests and loans are cancelled and stay in the history, with who did what and when.
 - **Privacy:** only the approximate distance is shown, never the address, until a loan is accepted.
 
-## 7. Future evolutions
+## 8. Future evolutions
 - Loan extension (placeholder).
 - Waiting list for busy items (placeholder).
+- Mute notifications for a single group (placeholder).
+- Notifications centre (placeholder): in the first release, in-app notifications appear as tab badges and in the related lists.
 
-## 8. Open points
+## 9. Open points
 | ID | Question | Status |
 |---|---|---|
 | OP-03 | Can a group admin remove an item? | Resolved → F-08, R-12 |
@@ -98,4 +126,4 @@ A member can belong to several groups. Joining is by invitation from any member,
 ## Appendix: traceability (row for F-03)
 | Feature | Rules | Screens | Processes | Parameters | Phase | Tests | Prompt |
 |---|---|---|---|---|---|---|---|
-| F-03 | R-05 to R-09 | S-02, S-04, S-05, S-07, S-08 | P-03 | PAR-02, PAR-03 | 1 | T-030 to T-039 | PR-05 |
+| F-03 | R-05 to R-09 | S-02, S-04, S-05, S-07, S-08 | P-03 | PAR-02, PAR-03 | 1 | T-030 to T-039, T-053 | PR-05 |

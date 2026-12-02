@@ -54,6 +54,8 @@ Check against the Master: R-07 → *Expired*; R-08 → *Cancelled* from *Pending
 | Read a reported chat message | — | — | ✓ (R-13, logged with reason) |
 | View Service status, run a check | — | — | ✓ |
 
+ROLE-GA is held per group (Master, section 6): every group action is checked against the member's role **in the group concerned**, never against a role held in another group.
+
 ## 3. Parametrisation
 | ID | Parameter | Level | Default | Range | Changed by | Used in |
 |---|---|---|---|---|---|---|
@@ -66,7 +68,7 @@ Check against the Master: R-07 → *Expired*; R-08 → *Cancelled* from *Pending
 | PAR-08 | Health-check results retention | platform | 90 days (daily rollups kept 2 years) | 30–365 days | Platform admin | S-13 |
 | FF-waitlist | Waiting list (future) | feature flag | off | on/off | Platform admin | — |
 
-Group parameters are explained with one discreet line under each field in S-10.
+Group parameters are explained with one discreet line under each field in S-10. PAR-01 is set per member and applies in every group; PAR-02 is set per group (Master, section 6).
 
 ## 4–5. Modularity and integrations (summary)
 Pluggable push provider (INT-01) and map/geocoding provider (INT-02), each behind its own interface. Cookieless analytics sits behind a single analytics component, so the provider can be replaced or switched off in one place.
@@ -86,13 +88,18 @@ Every state change of E-03 and E-04 is logged with actor, timestamp and before/a
 | N-06 | Return reminder | Borrower | push | yes |
 | N-07 | Loan overdue | Borrower, then owner | push + in-app | no |
 
+Every notification names the group of its item or loan (Master, section 6). Muting a single group is a future evolution.
+
+## 13. Multi-tenancy (summary)
+Groups are the contexts of the visibility matrix (Master, section 6). Every query is scoped to the groups the member belongs to, and items to the groups where the owner made them visible. The cross-group views (VIS-01 "All my groups", VIS-02, VIS-04) are built only from those groups; VIS-05 returns totals only, never per-group detail. When a member leaves a group, its data stops being visible to them at once (R-14).
+
 ## 14. Data lifecycle (summary)
 Exact address never shown before a loan is accepted. On account deletion, the name is kept as "Former member" in the history of others' loans.
 
 ## 19. Measurable NFRs
 | ID | Requirement |
 |---|---|
-| NFR-01 | S-02 list loads in < 1.5 s (p95) on 4G |
+| NFR-01 | S-02 list loads in < 1.5 s (p95) on 4G, also with "All my groups" (VIS-01) for a member of up to 10 groups |
 | NFR-02 | Request notification delivered in < 30 s (p95) |
 | NFR-03 | 99.5% monthly availability |
 | NFR-04 | 20,000 members, peaks of 50 requests/min at the weekend |

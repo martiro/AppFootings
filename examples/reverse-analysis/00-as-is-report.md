@@ -63,8 +63,10 @@ Next.js (web, responsive), Supabase (Postgres + auth), Stripe Checkout for membe
 ### Integrations
 Stripe Checkout and webhooks `[code]`; SMTP email `[code]`.
 
-## 5. Screen map
+## 5. Screen and navigation map
 Timetable → Class detail → Book → My bookings → Cancel. Login and Membership are reached from a banner when a member without a membership tries to book. Admin is a separate area.
+
+Navigation reconstructed from the routes and the top bar `[code]`: the top bar shows Timetable, My bookings and Membership to every signed-in user, staff included. No menu item leads to `/admin/classes` (AS-10).
 
 ## 6. Discrepancies and gaps
 | ID | Finding | Type | Proposed handling |
@@ -78,6 +80,7 @@ Timetable → Class detail → Book → My bookings → Cancel. Login and Member
 | AS-07 | Ticket #11 mentions a no-show penalty; nothing in code | missing rule | Open point |
 | AS-08 | Dates shown in three different formats across screens | UX consistency | Visual guidelines |
 | AS-09 | One Supabase project serves both development and the live gym, with no health check or monitoring | missing environments | Architecture: separate test and production, health check with an external probe |
+| AS-10 | Staff reach class management (`/admin/classes`) only by typing the URL: no menu entry, for any role | navigation and reachability | Navigation map: a staff-only entry, hidden for members |
 
 ## 7. Risks
 AS-05 (privilege escalation through the API) and AS-06 (GDPR) should be addressed before any new feature.

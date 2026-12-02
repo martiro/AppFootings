@@ -225,6 +225,23 @@ def screen_nearby():
     return phone_frame(c, "Nearby", back=False)
 
 
+GROUP_MENU = ["✓  Via Roma neighbours", "Park Lane", "All my groups", "Group settings", "Join or create a group"]
+GROUP_MENU_Y0, GROUP_MENU_ROW = 160, 40
+
+
+def screen_nearby_menu():
+    base = screen_nearby()
+    # dim the screen, then draw the open group selector (the context switcher)
+    c = rect(8, 108, 344, 560, "#0F2A44", r=0, extra='opacity="0.35"')
+    c += rect(24, GROUP_MENU_Y0, 250, GROUP_MENU_ROW * len(GROUP_MENU) + 8, WHITE, BORDER, r=12)
+    for i, lab in enumerate(GROUP_MENU):
+        y = GROUP_MENU_Y0 + 4 + i * GROUP_MENU_ROW
+        if i == 3:
+            c += f'<line x1="36" y1="{y}" x2="262" y2="{y}" stroke="{BORDER}"/>'
+        c += t(40, y + 26, lab, 14, NAVY if i == 0 else TEXT, 700 if i == 0 else 500)
+    return base + c
+
+
 def screen_my_loans(drill_state="Approved"):
     states = {"Approved": (GREEN, GREEN_L), "Declined": (RED, "#F4D9D9"), "Pending": ("#8A5A12", AMBER_L)}
     c = ""
@@ -528,7 +545,7 @@ def alignment_report():
         b += t(680, y, what, 14, TEXT if status == "ok" else "#8A5A12")
         y += 44
     b += f'<line x1="464" y1="{y - 18}" x2="1204" y2="{y - 18}" stroke="{BORDER}"/>'
-    b += t(464, y + 10, "Not yet aligned items stay “needs alignment” in the Project Register until closed.", 13, MUTED)
+    b += t(464, y + 10, "Not yet aligned items stay “needs alignment” in the Project Register (working rules) until closed.", 13, MUTED)
     return svg(W, H, b, BG)
 
 
@@ -543,6 +560,7 @@ def screens_gallery():
             ("F-03", "entry point to borrowing"),
             ("PAR-01", "search radius, default 2 km"),
             ("R-06", "status chip: on loan until…"),
+            ("VIS-01", "nearby items across groups, group selector as filter"),
             ("P-03", "step 1, find the item"),
         ]),
         ("S-06 · My loans", screen_my_loans("Approved"), [
@@ -550,6 +568,7 @@ def screens_gallery():
             ("E-03", "request states as chips"),
             ("E-04", "loan states as chips"),
             ("N-06", "return reminder, shown inline"),
+            ("VIS-02", "one personal list across all groups"),
             ("P-03", "outcome of variant 3a"),
         ]),
     ]
@@ -580,12 +599,27 @@ HOT = {
 
 PROTO_SCREENS = {
     "S-02": ("S-02 · Nearby items", screen_nearby),
+    "S-02m": ("S-02 · Group selector open", screen_nearby_menu),
     "S-04": ("S-04 · Item detail", screen_item_detail),
     "S-05": ("S-05 · Borrow request", screen_request),
+    "S-06": ("S-06 · My loans", screen_my_loans),
+    "S-06d": ("S-06 · My loans (after decline)", lambda: screen_my_loans("Declined")),
     "S-07": ("S-07 · Owner requests", screen_owner),
     "S-08": ("S-08 · Loan confirmed", screen_confirmed),
-    "S-06d": ("S-06 · My loans (after decline)", lambda: screen_my_loans("Declined")),
 }
+
+# Navigation hotspots outside the process steps: the bottom tab bar (navigation map) and the
+# group selector (context switcher). "go" opens a screen; "toast" explains what is not drawn.
+_NOT_DRAWN = "Not drawn in this excerpt of the example"
+_TABS = [{"r": (12 + i * 69, 668, 60, 64), "label": lab,
+          **({"go": go} if go else {"toast": lab + ": " + _NOT_DRAWN})}
+         for i, (lab, go) in enumerate([("Nearby", "S-02"), ("My loans", "S-06"), ("Add", None),
+                                        ("Chat", None), ("Profile", None)])]
+_SELECTOR = {"r": (24, 122, 200, 30), "label": "Group selector", "go": "S-02m"}
+_MENU = [{"r": (24, GROUP_MENU_Y0 + 4 + i * GROUP_MENU_ROW, 250, GROUP_MENU_ROW), "label": lab.strip("✓ "),
+          "go": "S-02", "toast": lab.strip("✓ ") + ": switching is not simulated in this excerpt"}
+         for i, lab in enumerate(GROUP_MENU)]
+NAV_HOT = {"S-02": [_SELECTOR] + _TABS, "S-02m": _MENU, "S-06": _TABS, "S-06d": _TABS}
 
 _COMMON = [
     {"screen": "S-02", "actor": "Borrower", "step": "1", "text": "Marco finds a drill in the nearby list and opens it.",
@@ -616,7 +650,7 @@ def build_prototype(path):
     screens = {k: f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740">{fn()}</svg>'
                for k, (_, fn) in PROTO_SCREENS.items()}
     names = {k: n for k, (n, _) in PROTO_SCREENS.items()}
-    data = json.dumps({"screens": screens, "names": names, "paths": PATHS})
+    data = json.dumps({"screens": screens, "names": names, "paths": PATHS, "nav": NAV_HOT})
     html = PROTO_TEMPLATE.replace("/*DATA*/", data)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -693,7 +727,7 @@ PROTO_TEMPLATE = """<!DOCTYPE html>
     <label class="toggle"><input type="checkbox" id="show"> Show clickable areas</label>
     <h2>Screen map</h2>
     <div class="map" id="map"></div>
-    <p class="note">Tap the highlighted elements on the phone to move through the process. Tapping anywhere else shows where you can tap. The screen map opens any screen outside the process.</p>
+    <p class="note">Tap the highlighted elements on the phone to move through the process. Tapping anywhere else shows where you can tap. The bottom tab bar and the group selector work as in the navigation map. The screen map opens any screen outside the process.</p>
   </section>
   <section class="stage" aria-label="Phone">
     <div class="phone" id="phone"></div>
@@ -744,6 +778,16 @@ function render() {
       Object.assign(b.style, { left: x / 3.6 + "%", top: y / 7.4 + "%", width: w / 3.6 + "%", height: hh / 7.4 + "%" });
       b.onclick = () => go(h.next); ph.appendChild(b);
     }
+  }
+  for (const h of D.nav[key] || []) {
+    const [x, y, w, hh] = h.r, b = document.createElement("button");
+    b.className = "hot nav"; b.setAttribute("aria-label", h.label); b.title = h.label;
+    Object.assign(b.style, { left: x / 3.6 + "%", top: y / 7.4 + "%", width: w / 3.6 + "%", height: hh / 7.4 + "%" });
+    b.onclick = () => {
+      if (h.toast) toast(h.toast);
+      if (h.go) { free = h.go === st.screen ? null : h.go; render(); }  // the step's own screen returns to the process
+    };
+    ph.appendChild(b);
   }
   $("caption").textContent = D.names[key] + (free ? " · free view (Back returns to the process)" : "");
   $("actor").textContent = free ? "—" : st.actor;

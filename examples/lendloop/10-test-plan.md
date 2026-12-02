@@ -40,3 +40,10 @@ Unit tests for rules and state transitions, integration tests on the API, end-to
 | T-050 | Health check | health check → internal component down | Stop object storage, call the endpoint with the key | Main check fails; storage reported down with its timing |
 | T-051 | Health check, INT-01 | health check → external service down | Make the push provider unreachable | Main check passes; INT-01 reported as degraded |
 | T-052 | Health check | health check → protection | Call without a key, then exceed the rate limit | 401 without exposing data; then 429 |
+
+## Test cases (navigation map and visibility matrix)
+| ID | Source | Derived by rule | Steps | Expected |
+|---|---|---|---|---|
+| T-053 | Navigation map, F-03 | navigation → frequent task reachable | From the start screen, reach the request form of a nearby item | S-02 → S-04 → S-05 in 2 taps, as in the navigation map |
+| T-054 | VIS-01 | visibility → filter and default | Member of two groups opens S-02, then picks "All my groups" | Default shows the current group only; "All my groups" shows both, each item with its group label |
+| T-055 | VIS-01, VIS-05 | visibility → no leak to non-members | Members A (groups 1, 2) and B (group 2 only): A lends an item visible only in group 1; B opens "All my groups" and A's profile | B never sees the item; A's reliability record shows totals only, with no group names |
