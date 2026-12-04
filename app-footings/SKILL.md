@@ -348,6 +348,13 @@ Each phase lists: goal, how to run it, deliverable outline, exit criteria. Scale
 - *External entry*: whether it must be reachable from outside the app (a notification, a shared link).
 
 Useful prompts to find gaps:
+- What happens if the other person does not respond / confirm?
+- Who can modify or cancel what someone else entered?
+- What happens when someone leaves, joins, or deletes their account?
+- What is the lifecycle of this item (created → … → closed/cancelled)?
+- Is anything ever really deleted, or only cancelled and kept in history?
+- What happens at period boundaries (end of season/month/year)?
+- What can be automated with a default, and what must a person decide?
 - What will users do most often, and how fast must they get there?
 - Which features belong together from the user's point of view?
 - Can a user be part of more than one of these (groups, workspaces, accounts…)?
@@ -368,13 +375,6 @@ Useful prompts to find gaps:
 - **Roles per context** (when the multi-context trigger is active): roles are assigned per context, and the same person can hold different roles in different contexts.
 - **Platform-level roles** (when the admin console trigger is active): platform administrators are separate from the roles inside the product; their access to users' private content is limited and logged, as in the console scope (Solution design, section 21).
 - **Default for new features**: a feature is not specified until it has its rows in the matrix. A feature without permissions is an open point.
-- What happens if the other person does not respond / confirm?
-- Who can modify or cancel what someone else entered?
-- What happens when someone leaves, joins, or deletes their account?
-- What is the lifecycle of this item (created → … → closed/cancelled)?
-- Is anything ever really deleted, or only cancelled and kept in history?
-- What happens at period boundaries (end of season/month/year)?
-- What can be automated with a default, and what must a person decide?
 
 Keep running concerns out of the functional analysis: health checks, environments and service plan limits belong to Solution design and Architecture (§0, "technical at the right moment"). The exception is what users or admins see: when its trigger is active, the **platform admin console** (§5.3) is a feature (F-) specified here like any other, including its **Service status** page from Standard up. Both then get screens in the Mock-ups, processes (e.g. "Investigate an outage") and tests.
 

@@ -3,6 +3,10 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.3.1] - 2026-12-04
+### Fixed
+- Phase 2: the "Roles and permissions" section had split the "Useful prompts to find gaps" list, leaving seven questions under it. They are back in the list.
+
 ## [1.3.0] - 2026-12-04
 ### Added
 - **Roles, permissions and privileges** (always; depth by level): a "Roles and permissions" section in the Master with roles, the permission matrix (allowed, denied, conditional), ownership rules, role lifecycle (grant, revoke, no self-elevation), the guarantee that critical roles always have a holder, sensitive actions with their safeguards and audit, data visibility per role, roles per context and platform roles when their triggers are active, and "no feature without its matrix rows".
