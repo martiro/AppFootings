@@ -14,6 +14,7 @@
 | P-05 | Handle an overdue loan | Borrower, Owner, Group admin | F-05 |
 | P-06 | Change group rules | Group admin | F-08 |
 | P-07 | Investigate an outage | Platform admin | F-10 |
+| P-08 | Manage group members (make admin, remove, hand over administration) | Group admin, Member | F-02 |
 
 **Navigable prototype:** [prototype/index.html](prototype/index.html) links the mock-ups along P-03 (main path and variant 3a). The other processes are not linked in this excerpt.
 

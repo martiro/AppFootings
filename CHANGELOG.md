@@ -3,6 +3,19 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.3.0] - 2026-12-04
+### Added
+- **Roles, permissions and privileges** (always; depth by level): a "Roles and permissions" section in the Master with roles, the permission matrix (allowed, denied, conditional), ownership rules, role lifecycle (grant, revoke, no self-elevation), the guarantee that critical roles always have a holder, sensitive actions with their safeguards and audit, data visibility per role, roles per context and platform roles when their triggers are active, and "no feature without its matrix rows".
+- Mock-ups state which roles see each screen and action; processes name the role of each step and cover the role lifecycle from Standard; the prototype's role switch follows the matrix.
+- Test rules: requests tested straight against the server, ownership, role lifecycle, last administrator, fields hidden per role. Coherence checks and advisor patterns (least privilege, own versus others, few roles, never lock the door from inside, enforce on the server).
+- Reverse analysis reconstructs roles and permission checks and flags UI-only checks, missing ownership checks, unrevocable roles, unprotected last administrator and over-privileged defaults.
+- LendLoop: the matrix moves to the Master § 3 with ownership, lifecycle, R-15, sensitive actions and data visibility; P-08; T-056 and T-057. Reverse example: AS-05 linked to the new section.
+
+### Changed
+- The permission matrix is decided in the Master; Solution design section 2 now covers enforcement only (server side, least privilege, where permissions are evaluated, ownership checks, audit, service accounts; configurable permission model at Complete). ROLE- lives in the Master.
+- "Roles and permissions" row in the §5.2 aspects table, and the "several roles" trigger, now point to the Master section.
+- Phases at a glance: Master and Solution design lines. Document map image: Solution design subtitle.
+
 ## [1.2.0] - 2026-12-02
 ### Added
 - **Navigation and reachability** (always; depth by level): usage columns in the Master feature list (roles, frequency, situation, external entry); a **navigation map** as the first section of the Mock-ups (primary navigation, feature placement, reachability of frequent tasks, role differences, entry points from outside, global elements, navigation diagram); processes start from an entry point; the prototype implements the primary navigation. New level row "Mock-ups › navigation map".

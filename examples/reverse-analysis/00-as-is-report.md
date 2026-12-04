@@ -75,7 +75,7 @@ Navigation reconstructed from the routes and the top bar `[code]`: the top bar s
 | AS-02 | Waiting list table exists, no UI and no logic | unfinished feature | Decide: finish, defer or remove |
 | AS-03 | Class capacity hard-coded at 20 by default | hard-coded value | Parameter per class |
 | AS-04 | Staff cancellations of member bookings are not logged | missing audit | Add audit (who, when, why) |
-| AS-05 | Staff permissions checked only in the UI, not in the API | security | High priority: enforce server-side |
+| AS-05 | Staff permissions checked only in the UI, not in the API | security | High priority: enforce server-side. Master › Roles and permissions, with a test of each staff request straight against the server |
 | AS-06 | Personal data sent to an SMTP provider; no processor listed in the privacy notice | compliance | GDPR: list processor, check DPA |
 | AS-07 | Ticket #11 mentions a no-show penalty; nothing in code | missing rule | Open point |
 | AS-08 | Dates shown in three different formats across screens | UX consistency | Visual guidelines |
@@ -86,7 +86,7 @@ Navigation reconstructed from the routes and the top bar `[code]`: the top bar s
 AS-05 (privilege escalation through the API) and AS-06 (GDPR) should be addressed before any new feature.
 
 ## 8. Proposed level and triggers
-**Standard.** Triggers: personal data → full GDPR; payments → audit and security tests (Stripe holds the money); several roles → permissions matrix and Processes.
+**Standard.** Triggers: personal data → full GDPR; payments → audit and security tests (Stripe holds the money); several roles → Roles and permissions section of the Master, and Processes.
 
 ## 9. Questions for the user
 1. Why was FitSlot built, and for which gyms? One gym or many?

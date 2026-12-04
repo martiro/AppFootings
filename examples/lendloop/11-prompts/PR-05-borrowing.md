@@ -28,7 +28,7 @@ Build S-04 (request part), S-05 and S-07, plus the confirmation state of S-08, a
 P-03 steps 1–4 and variants 2a, 3a, 3b, 3c.
 
 ## 7. Permissions, notifications, parameters, audit
-- Permissions: Solution design § 2. The requester must share a group with the owner and must not have an overdue loan.
+- Permissions (Master § 3, quoted rows): *Send a request*: ROLE-MB and ROLE-GA, same group, no overdue loan. *Accept / decline a request*: own items only. *Cancel own pending request*: the borrower only. Ownership: only the owner answers requests; nobody acts on behalf of another member. Enforce every check on the server (Solution design § 2); the app only hides or disables.
 - Notifications: N-03 (owner, cannot be disabled), N-04 (posted in the private chat + push), N-05 (borrower).
 - Parameters: PAR-02, PAR-03, read from configuration.
 - Audit: log every Request transition and the Loan creation.

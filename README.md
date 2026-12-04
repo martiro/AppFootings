@@ -108,7 +108,7 @@ Reads your code, documents and tickets, and reconstructs what the solution alrea
 You tell the story of the problem, ideally by voice, and AppFootings asks targeted questions while it researches the domain. The Brief covers the problem, users and primary target, scenarios, alternatives, goals, constraints, business intent, out of scope and the proposed level.
 
 **2. Functional analysis → Master**
-Defines what the solution does, feature by feature, with rules, edge cases and defaults. For each feature it also records who uses it, how often, in which situation and whether it must be reachable from outside the app: the inputs for the navigation. When users can belong to several groups, workspaces or accounts, it adds a **visibility matrix** (`VIS-`). It holds the glossary, the roles and the open points. **It is the source of truth:** every other document derives from it.
+Defines what the solution does, feature by feature, with rules, edge cases and defaults. For each feature it also records who uses it, how often, in which situation and whether it must be reachable from outside the app: the inputs for the navigation. When users can belong to several groups, workspaces or accounts, it adds a **visibility matrix** (`VIS-`). It holds the glossary, the open points and the **roles and permissions**: who can do what is a functional decision, so it is taken here, not in the technical design. The section covers the permission matrix (role × action, with conditions such as "only on own items"), ownership rules, how roles are granted and revoked, the guarantee that the last administrator can never leave without handing over, sensitive actions and what each role can see. **It is the source of truth:** every other document derives from it.
 
 **3. Visual language → Visual guidelines**
 Fixes the style before any screen is drawn: base system, palette, typography, spacing, components and their states, motion, copy and accessibility. AppFootings helps you set it up from reference apps you like and recommends design tools.
@@ -121,7 +121,7 @@ Describes each end-to-end flow step by step, from a real entry point of the navi
 
 **6. Solution design → Solution design**
 Decides how the solution is structured:
-- domain model and states, permissions, parameters and feature flags;
+- domain model and states, how permissions are enforced (always on the server, least privilege), parameters and feature flags;
 - modularity, integrations, form factor and app type;
 - audit, APIs, authentication, notifications;
 - offline, multi-tenancy, data lifecycle, media, localisation, accessibility;
@@ -138,7 +138,7 @@ Defines segments, plans and limits, pricing logic, cost drivers, comparable mode
 Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams. Test and production are separate as soon as there are real users or data (plus staging at Complete), and the plan limits of every managed service, free or paid, are recorded as constraints.
 
 **10. Verification → Test plan**
-Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit), the navigation map (every feature reachable, frequent tasks within their steps, entry points, role differences; from Standard, a short usability test with target users), the visibility matrix (no leak between contexts) and, when trackers are planned, consent.
+Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit), permissions (allowed and denied per role, own versus others' items, every request tested straight against the server, grant and revoke, the last administrator), the navigation map (every feature reachable, frequent tasks within their steps, entry points, role differences; from Standard, a short usability test with target users), the visibility matrix (no leak between contexts) and, when trackers are planned, consent.
 
 **11. Hand-off → Implementation prompts**
 A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team.
@@ -185,7 +185,7 @@ Not every project needs everything. After the Brief, AppFootings proposes a leve
 |---|---|---|---|
 | Domain model and states | ● | ● | ● |
 | Form factor and app type | ● | ● | ● |
-| Roles and permissions | ◐ | ● | ● |
+| Roles and permissions (matrix in the Master; enforcement in Solution design) | ◐ roles, a simple matrix, ownership rules, server-side enforcement | ● full matrix with conditions, role lifecycle, administrator guarantee, sensitive actions, data visibility per role | ● + roles per context or tenant, platform roles, evaluation of a configurable permission model |
 | Parametrisation | ◐ defaults only | ● user + platform | ● + feature flags |
 | Empty states, errors, edge cases | ◐ | ● | ● |
 | Identity and authentication | ◐ | ● | ● |
@@ -214,7 +214,7 @@ If something important comes up, AppFootings proposes the related aspect at any 
 | personal data | full GDPR section + data lifecycle |
 | AI in the features | AI Act classification, transparency, human oversight |
 | payments or money between users | PSD2/AML check, full audit, security tests |
-| several roles or hand-offs | permissions matrix + Processes |
+| several roles or hand-offs | the full roles and permissions section of the Master + Processes |
 | use on the move, poor connectivity | offline and sync |
 | external systems to connect | integrations (+ API layer) |
 | the product is sold | Business & roadmap, with business questions already in the Brief |
@@ -286,7 +286,7 @@ At the end of each phase and after significant changes, AppFootings checks, amon
 - every hotspot in the prototype leads where the process says;
 - every feature has a place in the navigation map and no screen is an orphan;
 - every list or figure that spans several contexts has a visibility decision, and none leaks data across contexts;
-- every role and action pair is allowed in the permissions matrix;
+- every feature has its rows in the permission matrix, every role used in processes and screens is allowed to do what it does, every critical role always has a holder, and every sensitive action is confirmed, audited and tested;
 - every state and transition exists in the domain model;
 - every default is a parameter with the same value;
 - every compliance requirement and NFR is designed and tested;
@@ -325,6 +325,7 @@ If the product runs as a service for many users, the admin console goes into the
 - simplest first version, with the evolution written down;
 - every recurring cost needs a limit or a payer, and free tiers have limits too (project caps, quotas, pauses after inactivity);
 - privacy by default;
+- least privilege by default; decide ownership first; few roles with clear names; never lock the door from inside (the last administrator cannot leave); enforce on the server, explain in the UI;
 - frequent tasks first, grouped by user intent, with few primary navigation items; hide what a role can never do, disable with a reason what it could do under other conditions;
 - across contexts: combine what is personal, keep shared work inside its context, always show where an item comes from, combine only comparable figures, and make a single context feel like no context.
 
@@ -388,7 +389,7 @@ Already building, and realised you are not following an organised process? You d
 
 1. **Reconnaissance.** It reads documents, tickets, routes and screens, API endpoints, data models and migrations, permission checks, configuration, integrations and tests. It does not change any code.
 2. **As-is model.** It reconstructs features, roles, entities and states, rules, hard-coded values that should become parameters, screens, the navigation map (from routes and menus), any support for users in several groups or workspaces, and the stack. Every item is tagged with its provenance (`[code]`, `[docs]`, `[code+docs]`, `[user]`) and a confidence level.
-3. **Discrepancies and gaps** (`AS-` findings). Code and documents that disagree, unfinished features, missing rules, security and compliance red flags, features no menu leads to, buried frequent tasks, and views that leak data across contexts.
+3. **Discrepancies and gaps** (`AS-` findings). Code and documents that disagree, unfinished features, missing rules, security and compliance red flags, features no menu leads to, buried frequent tasks, views that leak data across contexts, and permission checks done only in the UI or missing for the last administrator.
 4. **As-is report.** The starting point, with the questions only you can answer.
 5. **Phases with pre-filled drafts.** You still tell the story: why the product exists, who it is for, the goals. Everything else starts pre-filled. Decisions that change existing behaviour are marked *change vs as-is*.
 6. **Change prompts.** The implementation prompts describe changes to the existing code: current behaviour, target behaviour, areas affected and the regression tests to keep green.

@@ -434,7 +434,7 @@ def doc_map():
         [("3", "Visual guidelines", "style and components", [half, full, full]),
          ("4", "Mock-ups", "screens + clickable prototype", [half, full, full])],
         [("5", "Processes", "flows across screens", [none, full, full]),
-         ("6", "Solution design", "states, roles, parameters…", [full, full, full])],
+         ("6", "Solution design", "states, enforcement, parameters…", [full, full, full])],
         [("7", "Compliance", "GDPR, AI Act, DSA…", [half, full, full]),
          ("8", "Business & roadmap", "separate track", [none, half, full])],
         [("9", "Architecture", "stack, modules, diagrams", [half, full, full])],

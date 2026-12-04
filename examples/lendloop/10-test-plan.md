@@ -47,3 +47,9 @@ Unit tests for rules and state transitions, integration tests on the API, end-to
 | T-053 | Navigation map, F-03 | navigation → frequent task reachable | From the start screen, reach the request form of a nearby item | S-02 → S-04 → S-05 in 2 taps, as in the navigation map |
 | T-054 | VIS-01 | visibility → filter and default | Member of two groups opens S-02, then picks "All my groups" | Default shows the current group only; "All my groups" shows both, each item with its group label |
 | T-055 | VIS-01, VIS-05 | visibility → no leak to non-members | Members A (groups 1, 2) and B (group 2 only): A lends an item visible only in group 1; B opens "All my groups" and A's profile | B never sees the item; A's reliability record shows totals only, with no group names |
+
+## Test cases (roles and permissions, Master § 3)
+| ID | Source | Derived by rule | Steps | Expected |
+|---|---|---|---|---|
+| T-056 | Permission matrix, PAR-02 | permissions → denied, straight to the server | A ROLE-MB calls the API to change PAR-02 of their group, bypassing the app | 403; PAR-02 unchanged |
+| T-057 | R-15 | role lifecycle → last administrator | The only group admin tries to leave the group; then names another admin and leaves | First attempt blocked with a request to hand over; after the handover, leaving succeeds and the new admin is logged |

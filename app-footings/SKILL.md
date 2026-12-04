@@ -98,12 +98,14 @@ Use this mode when a project is already under way (code, documents, designs, tic
    - UI: screenshots, if the app can be run.
 2. **Reconstruct the as-is model.** Features, roles, entities and their states, business rules found in code, hard-coded values that are candidate parameters, screens, notifications, integrations, evidence for NFRs, technology stack and deployment. Also:
    - the existing **navigation map**, from routes and menus (what each role and platform sees, and how many steps each task takes);
-   - existing **multi-context support**: memberships in several instances of the same entity, a context selector in the UI, queries scoped by context.
+   - existing **multi-context support**: memberships in several instances of the same entity, a context selector in the UI, queries scoped by context;
+   - existing **roles and permission checks**: where roles are assigned and revoked, where each check happens (UI, server, database), ownership checks, default privileges of new users.
 3. **Find discrepancies and gaps.** Code and documents that disagree, unfinished or dead features, unhandled edge cases, hard-coded values that should be parameters, missing audit or permissions, security and compliance red flags, inconsistent UX. Also, as navigation and multi-context findings:
    - features that exist in code but cannot be reached from the navigation;
    - frequent tasks that are buried;
    - menus that differ between roles or platforms without a reason;
-   - screens that handle several contexts with different strategies, and views that may leak data across contexts.
+   - screens that handle several contexts with different strategies, and views that may leak data across contexts;
+   - permission checks done only in the UI, missing ownership checks, roles that cannot be revoked, no protection for the last administrator, over-privileged defaults.
 4. **Write the As-is report** (deliverable):
    1. summary;
    2. sources analysed;
@@ -176,7 +178,7 @@ Use short, stable IDs. Never renumber; retire IDs instead.
 | R-nn | Business rule | Master |
 | OP-nn | Open point | Master |
 | VIS-nn | Multi-context visibility decision (when its trigger is active) | Master |
-| ROLE-xx | Role | Master / Solution design |
+| ROLE-xx | Role (with its rows in the permission matrix) | Master |
 | E-xx | Domain entity | Solution design |
 | S-nn | Screen | Mock-ups |
 | P-nn | Process | Processes |
@@ -237,7 +239,7 @@ Legend: ● required · ◐ recommended or in light form · ○ only if a trigge
 |---|---|---|---|
 | Domain model and states | ● | ● | ● |
 | Form factor and app type | ● | ● | ● |
-| Roles and permissions | ◐ | ● | ● |
+| Roles and permissions (matrix in the Master; enforcement in Solution design) | ◐ roles, a simple matrix, ownership rules, server-side enforcement | ● full matrix with conditions, role lifecycle, administrator guarantee, sensitive actions, data visibility per role | ● + roles per context or tenant, platform roles, evaluation of a configurable permission model |
 | Parametrisation | ◐ defaults only | ● user + platform | ● + feature flags |
 | Empty states, errors, edge cases | ◐ | ● | ● |
 | Identity and authentication | ◐ | ● | ● |
@@ -264,7 +266,7 @@ When a signal emerges from the Brief or later conversation, propose the related 
 | personal data | full GDPR section in Compliance + data lifecycle |
 | AI in the features (generation, scoring, recommendations, chatbots) | AI Act classification, transparency, human oversight |
 | payments or money moving between users | PSD2/AML check, full audit, security tests |
-| several roles or hand-offs between people | permissions matrix + Processes |
+| several roles or hand-offs between people | the full Roles and permissions section of the Master (matrix with conditions, role lifecycle, administrator guarantee) + Processes |
 | use on the move, outdoors, poor connectivity | offline and sync |
 | external systems to connect | integrations (+ API layer if others must connect to us) |
 | the product is sold or subscription-based | Business & roadmap, with business questions already in the Brief |
@@ -293,11 +295,11 @@ Record active triggers in the Project Register (working rules).
 |---|---|---|---|
 | (R) | Reverse analysis | As-is report | Only for existing projects: reconstruct what the code and documents already say, and where they disagree (§2.1) |
 | 1 | Problem story | Brief | Understand the problem, the users and the goals well enough to be proactive |
-| 2 | Functional analysis | Master | Define what the solution does, completely and without contradictions: the source of truth |
+| 2 | Functional analysis | Master | Define what the solution does and who can do what, completely and without contradictions: the source of truth |
 | 3 | Visual language | Visual guidelines | Fix style and components before drawing, so mock-ups and product look the same |
 | 4 | User experience | Mock-ups | Decide how users reach each feature (navigation map), then make every feature tangible, screen by screen, and test the Master against it |
 | 5 | Flows | Processes + navigable prototype | Describe each flow step by step from its entry point and link the mock-ups into a clickable preview of the app |
-| 6 | Solution design | Solution design | Decide how the solution is structured: states, permissions, parameters, integrations, audit, NFRs |
+| 6 | Solution design | Solution design | Decide how the solution is structured: states, permission enforcement, parameters, integrations, audit, NFRs |
 | 7 | Legal | Compliance | Spot legal constraints early so they shape design and architecture |
 | 8 | Value | Business & roadmap | Decide how the solution creates value and in which order it is released |
 | 9 | Technical analysis | Architecture | Choose stack, modules, deployment and how it all runs, with diagrams |
@@ -350,6 +352,22 @@ Useful prompts to find gaps:
 - Which features belong together from the user's point of view?
 - Can a user be part of more than one of these (groups, workspaces, accounts…)?
 - For each list or figure, does the user want to see it per context, all together, or both?
+- Who can see, create, edit, cancel or approve this, and on whose items?
+- Who assigns this role, and who can take it away?
+- What happens if the only administrator leaves?
+- Is there any action whose misuse would be expensive or irreversible?
+
+**Roles and permissions** (always; depth by level, §5.2). Who can do what is a functional decision, so it is taken here. Solution design (section 2) only adds how it is enforced; there is one matrix, never two copies. The section contains:
+- **Roles** (ROLE-): name, purpose, who typically holds it, and whether a person can hold several roles at once.
+- **Permission matrix**: role × action, each cell *allowed*, *denied* or *conditional* with the condition stated ("only on own items", "only while the item is open", "only within the current context"). Actions are expressed on the features (F-) and their objects: view, create, edit, cancel, approve, export, configure, invite…
+- **Ownership rules**: what a user can do on items they created versus items created by others, and who can act on behalf of someone else.
+- **Role lifecycle**: how a user gets a role (default on sign-up, invitation, assignment); who can grant, change and revoke each role; no self-elevation; what happens to a user's items and pending actions when a role is revoked or the user leaves.
+- **Guarantees**: each critical role (for example an administrator) always has at least one holder. The last one cannot leave, be removed or downgrade themselves without handing the role over.
+- **Sensitive actions**: the actions that need extra care, each with one or more of a confirmation step, a second person's approval, re-authentication and an audit record.
+- **Visibility of data per role**: what each role can see, including fields hidden from some roles (personal data, amounts, internal notes). Link to the visibility matrix (VIS-) when the multi-context trigger is active.
+- **Roles per context** (when the multi-context trigger is active): roles are assigned per context, and the same person can hold different roles in different contexts.
+- **Platform-level roles** (when the admin console trigger is active): platform administrators are separate from the roles inside the product; their access to users' private content is limited and logged, as in the console scope (Solution design, section 21).
+- **Default for new features**: a feature is not specified until it has its rows in the matrix. A feature without permissions is an open point.
 - What happens if the other person does not respond / confirm?
 - Who can modify or cancel what someone else entered?
 - What happens when someone leaves, joins, or deletes their account?
@@ -380,7 +398,7 @@ The section also decides:
 **Deliverable: Master**
 1. Purpose and scope (link to Brief)
 2. Glossary
-3. Roles (ROLE-) and short permission summary
+3. Roles and permissions: roles (ROLE-), permission matrix, ownership rules, role lifecycle, guarantees, sensitive actions, data visibility per role (and roles per context, platform roles, when their triggers are active)
 4. Feature list (F-), the index; keep it in sync. Columns: ID, feature, roles, frequency, situation, external entry, screens, processes
 5. One section per feature: description, rules (R-), edge cases, defaults, links to screens/processes
 6. Multi-context visibility (when the trigger is active): visibility matrix (VIS-) and the decisions listed above
@@ -389,7 +407,7 @@ The section also decides:
 9. Open points (OP-): question, options, proposal, status
 10. Appendix: traceability matrix (Standard/Complete)
 
-**Exit**: every feature in the Brief scenarios is covered; no blocking open points for the next phase; the user declares the functional analysis converged (it can reopen later through the change procedure).
+**Exit**: every feature in the Brief scenarios is covered and has its rows in the permission matrix; no blocking open points for the next phase; the user declares the functional analysis converged (it can reopen later through the change procedure).
 
 ### Phase 3: **Visual guidelines**
 
@@ -434,6 +452,8 @@ The section also decides:
 
 **Step 2: Screens.** One section per screen (S-). Draw it full-screen in the chosen form factor using the Visual guidelines. Under each screen write **"What it covers"** (features, rules and, when the multi-context trigger is active, VIS- entries, with IDs) and **"How it works"** (where the screen sits in the navigation and how it is reached, interactions, states, validations). Include empty, error and loading states at Standard/Complete.
 
+"How it works" also states which roles see the screen and each action, following the permission matrix. For an action a role cannot perform, hide it if the role can never do it; disable it, with the reason, if it could under other conditions. From Standard up, draw the main screens for the two most different roles.
+
 When the multi-context trigger is active:
 - the context switcher and the current-context indicator appear on the screens, as placed in the navigation map;
 - every list or figure follows its VIS- strategy: context labels on unified items, filter controls with their default, figures that say clearly what they cover;
@@ -447,7 +467,7 @@ When the multi-context trigger is active:
 
 **Goal**: describe each end-to-end flow step by step across screens and roles, to catch missing states, permissions and hand-offs.
 
-**How**: list processes from features and scenarios (P-). For each: actors, trigger, preconditions, steps, variants/alternative paths, outcomes, rules applied, notifications sent. Each process starts from a real entry point of the navigation map (a tab, a menu item, a notification, a shared link). When the multi-context trigger is active, each process states the context it runs in and what happens if the user switches context midway. Then add a **"Screen sequence"**:
+**How**: list processes from features and scenarios (P-). For each: actors, trigger, preconditions, steps, variants/alternative paths, outcomes, rules applied, notifications sent. Each process starts from a real entry point of the navigation map (a tab, a menu item, a notification, a shared link). Every step names its actor and role, and every action is allowed for that role in the permission matrix. From Standard up, the role lifecycle has its processes too (invite, change role, remove, hand over the administrator role). When the multi-context trigger is active, each process states the context it runs in and what happens if the user switches context midway. Then add a **"Screen sequence"**:
 - if the flow crosses several screens: readable copies of the screens in order, numbered, with the screen name and the steps covered, arrows labelled with the action leading to the next screen, and a line of links to the originals;
 - if it happens in one screen (or an original already shows the sequence): just a link.
 Record every copy in the copies table of the Project Register (working rules).
@@ -457,7 +477,7 @@ Record every copy in the copies table of the Project Register (working rules).
 **Navigable prototype.** Link the mock-ups into a clickable preview of the app that follows the processes. It lets the user, clients and partners *experience* the solution before anything is built. It is the most effective tool for validation sessions.
 - Build it as one self-contained HTML page, or as a prototype in a design tool if the user works in one.
 - Each screen is a copy of its mock-up. Its actionable elements (buttons, list items, tabs) are hotspots that lead to the next screen, as defined by the process steps.
-- A side panel shows the active process (P-), the current step and the actor. A role switch appears when the actor changes, for example from borrower to owner.
+- A side panel shows the active process (P-), the current step and the actor. A role switch appears when the actor changes, for example from borrower to owner, and shows only what that role may do according to the permission matrix.
 - The prototype implements the primary navigation of the navigation map: the tab bar or menu works on every screen that shows it. When the multi-context trigger is active, it includes the context switcher, at least on the main path.
 - Navigation: choose a process to play, go back, restart, jump to any screen from a screen map that follows the navigation diagram. Optionally, show the hotspots on demand ("show clickable areas").
 - Variants can be played as alternative paths from the step where they branch.
@@ -471,7 +491,14 @@ Record every copy in the copies table of the Project Register (working rules).
 
 **Sections (include those in scope)**
 1. **Domain model and states**: entities (E-), relationships, and for each stateful entity the states and transitions with who/what triggers them. This is the strongest consistency check: verify every transition against Master rules and Processes.
-2. **Roles and permissions**: matrix role × action (allowed / denied / conditional). Check against Master and Processes. When the multi-context trigger is active, roles are held and evaluated per context (VIS- decisions on roles per context).
+2. **Roles and permissions: enforcement.** The roles and the permission matrix live in the Master; reference them, never copy them. This section decides how they are enforced:
+   - always on the server, never only in the UI (the UI only reflects permissions);
+   - least privilege by default;
+   - where permissions are evaluated (per request, per object, per context; when the multi-context trigger is active, roles are evaluated in the context concerned);
+   - how ownership is checked;
+   - the audit of permission changes and of sensitive actions (section 8);
+   - service accounts and integrations, and their permissions (section 5).
+   Complete level: whether a configurable permission model is needed (for example custom roles defined by customers), with its trade-offs.
 3. **Parametrisation** (PAR-), at three levels:
    - *user parameters*: set by users/admins in the app (e.g. group rules), always with a default so setup is quick;
    - *platform parameters*: moved out of code so behaviour can be tuned without releases (limits, durations, thresholds, prices, plan limits);
@@ -516,7 +543,7 @@ Record every copy in the copies table of the Project Register (working rules).
 **Goal**: a preliminary risk analysis so legal constraints shape design and architecture early. State clearly in the document that it is not legal advice and that a qualified professional should validate it before launch.
 
 **Checklist (include what applies)**
-- **GDPR**: personal data inventory, legal bases, consent, minimisation, retention, data subject rights (access, rectification, deletion, portability), processors and data location, DPIA need, privacy by design.
+- **GDPR**: personal data inventory, legal bases, consent, minimisation (including which roles can access personal data, from the Master's data visibility per role; admin access to private content follows the console's privacy limits), retention, data subject rights (access, rectification, deletion, portability), processors and data location, DPIA need, privacy by design.
 - **AI Act**: whether AI is used, risk classification, transparency obligations (users must know they interact with AI or AI-generated content), human oversight, logging.
 - **ePrivacy**: cookies, tracking, analytics consent, push/email marketing consent. If the design relies on cookieless analytics to avoid a cookie banner, record a **mandatory confirmation** (LEG-) that a privacy expert must give for the jurisdiction: in the EU, the ePrivacy rules can also cover forms of device access other than cookies. If ads, marketing trackers or profiling are planned, add full consent management (§5.3).
 - **Digital Services Act**: if user content or marketplace: notice and action, reporting, transparency, trader information.
@@ -584,7 +611,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 **Derivation rules**
 - Each **process** → one happy-path test + one test per variant and outcome.
 - Each **business rule** (R-) → at least one positive and one negative test.
-- **Permissions matrix** → for each sensitive action, allowed and denied cases per role.
+- **Permission matrix** (Master) → for each sensitive action, the allowed and denied cases per role; for each ownership rule, own and others' items; each request is also tested **directly against the server**, bypassing the UI; role lifecycle: grant, revoke, a revoked user loses access immediately, self-elevation rejected, the last administrator cannot leave; data fields hidden per role.
 - **State transitions** → each valid transition, and attempts at invalid ones.
 - **Parameters** (PAR-) → default value, boundary values, change at runtime.
 - **Notifications** (N-) → correct recipients, channel, opt-out respected (and non-disableable ones enforced).
@@ -614,7 +641,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - *human team*: the same prompts work as work packages / tickets.
 
 **Prompt set (scale to level)**
-- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions, "do not invent rules: ask or flag", definition of done, how to report deviations back.
+- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions, the permission principles (server-side enforcement, least privilege, no feature without its row in the permission matrix), "do not invent rules: ask or flag", definition of done, how to report deviations back.
 - **PR-01 Project foundation and architecture**: stack, repository structure, environments, CI/CD, configuration and parameter/feature-flag mechanism, audit logging, authentication skeleton, observability (health-check endpoint and external probe, analytics behind one component).
 - **PR-02 Design system**: implement Visual guidelines as tokens and components with their states; accessibility baseline.
 - **PR-03…n Feature modules**, ordered by roadmap phase and dependency (domain model first). When its trigger is active, the platform admin console has its own prompt in the first development phase. Each one contains:
@@ -624,7 +651,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
   4. Rules to implement (R-), with defaults
   5. Screens to build (S-) referencing mock-ups, their place in the navigation map, the VIS- entries they follow (when the multi-context trigger is active) and the Visual guidelines
   6. Processes to support (P-)
-  7. Permissions, notifications, parameters, audit requirements
+  7. Permissions (its rows of the permission matrix and its ownership rules, quoted), notifications, parameters, audit requirements
   8. Integrations and APIs
   9. Compliance requirements (LEG-)
   10. NFRs that apply
@@ -659,7 +686,10 @@ Run these at each phase exit and after every significant change. Report findings
 - The prototype's navigation matches the map.
 - When the multi-context trigger is active: every list or figure in the Mock-ups that spans contexts has a VIS- entry; every VIS- strategy is reflected on its screens and tested; no aggregated or unified view exposes data from contexts the user is not part of.
 - In reverse mode: every AS-nn finding is resolved, turned into an open point or explicitly accepted.
-- Every role/action pair used in Processes is allowed in the permissions matrix.
+- Every feature (F-) has its rows in the permission matrix (Master).
+- Every actor and role used in Processes and Mock-ups exists in the matrix, and every action they perform is allowed for them.
+- Every critical role has its "at least one holder" guarantee.
+- Every sensitive action has its confirmation or approval, its audit record and its tests.
 - Every state used anywhere exists in the domain model, and every transition is allowed.
 - Every default and limit mentioned anywhere is a PAR- with the same value.
 - Every plan limit and roadmap feature in Business matches the Master and PAR-.
@@ -741,6 +771,13 @@ Navigation and reachability:
 - **Group by user intent**, not by internal structure.
 - **Few primary items.** If primary navigation overflows, regroup the items instead of shrinking them.
 - **Hide or disable?** Hide what a role can never do. Disable, with the reason, what the user could do under other conditions.
+
+Roles and permissions:
+- **Least privilege by default.** New users and new roles start with the minimum; more is granted explicitly.
+- **Own versus others.** Decide ownership rules first: they settle most permission questions.
+- **Few roles, clear names.** Prefer a small set of roles with conditions over many similar roles.
+- **Never lock the door from inside.** There is always a way to recover administration, and the last administrator cannot leave.
+- **Enforce on the server, explain in the UI.** The UI only reflects permissions; the server decides.
 
 Multi-context visibility:
 - **Personal overview, scoped work.** Combine what is personal to the user (my tasks, my balance, my agenda). Keep what belongs to the shared work of one context inside that context.

@@ -42,19 +42,13 @@ stateDiagram-v2
 
 Check against the Master: R-07 → *Expired*; R-08 → *Cancelled* from *Pending*; R-09 is based on any Loan in *Overdue*.
 
-## 2. Roles and permissions
-| Action | ROLE-MB | ROLE-GA | ROLE-PA |
-|---|---|---|---|
-| Send a request (F-03) | ✓ same group, no overdue loan | ✓ same conditions | — |
-| Accept / decline a request | ✓ own items only | ✓ own items only | — |
-| Cancel own pending request | ✓ | ✓ | — |
-| Change PAR-02 | — | ✓ own groups | — |
-| Change PAR-03 | — | — | ✓ |
-| Remove an item from the group | own items | ✓ (R-12, logged) | ✓ |
-| Read a reported chat message | — | — | ✓ (R-13, logged with reason) |
-| View Service status, run a check | — | — | ✓ |
-
-ROLE-GA is held per group (Master, section 6): every group action is checked against the member's role **in the group concerned**, never against a role held in another group.
+## 2. Roles and permissions: enforcement
+Roles, the permission matrix, ownership rules and sensitive actions: [Master › Roles and permissions](02-master.md#3-roles-and-permissions). This section only says how they are enforced.
+- **On the server, always.** Every API call checks the matrix; the app only hides or disables actions (navigation map, role differences).
+- **Least privilege.** A new user is ROLE-MB in the groups they join and nothing more; the admin console uses separate accounts.
+- **Per group and per object.** ROLE-GA is checked in the group concerned (Master, section 6), never against a role held in another group. Ownership is checked on the item or loan record (owner and borrower IDs).
+- **Audit.** Role changes, member removals and the sensitive actions of the Master are written to the audit log (section 8).
+- **Integrations.** The scheduler (request expiry, R-07) runs as a service account allowed only to expire requests and send reminders.
 
 ## 3. Parametrisation
 | ID | Parameter | Level | Default | Range | Changed by | Used in |
@@ -77,7 +71,7 @@ Pluggable push provider (INT-01) and map/geocoding provider (INT-02), each behin
 Mobile first. Cross-platform app (iOS and Android) from a single code base. A web version for members is not in scope for the first release; the platform admin console (F-10) is a desktop web app.
 
 ## 8. Audit and traceability
-Every state change of E-03 and E-04 is logged with actor, timestamp and before/after state. Group admins can see the history of their groups. Nothing is hard-deleted.
+Every state change of E-03 and E-04 is logged with actor, timestamp and before/after state. Group admins can see the history of their groups. Role changes and member removals are logged with actor, member, reason and time. Nothing is hard-deleted.
 
 ## 11. Notifications
 | ID | Event | Recipients | Channel | Can disable |

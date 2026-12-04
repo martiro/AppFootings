@@ -23,6 +23,7 @@ Requirements use stable IDs: F (feature), R (rule), VIS (visibility across group
 - Nothing is hard-deleted: use cancelled states and write every state change to the audit log.
 - Respect the Visual guidelines tokens and components; do not add new colours or fonts.
 - Disabled actions always show their reason.
+- **Permissions:** enforce every check on the server, never only in the app; least privilege by default; no feature is built without its rows in the permission matrix (Master § 3).
 - Personal data: never expose an exact address before a loan is accepted (LEG-02).
 
 ## Definition of done

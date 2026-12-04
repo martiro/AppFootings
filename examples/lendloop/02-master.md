@@ -19,14 +19,56 @@ See [Brief](01-brief.md). The first release covers neighbourhood groups, item ca
 | Loan | An accepted request, from pick-up to return |
 | Owner / Borrower | Positions of a member in a loan. They are not separate roles |
 
-## 3. Roles
-| ID | Role | Summary |
-|---|---|---|
-| ROLE-MB | Member | Lends and borrows inside their groups |
-| ROLE-GA | Group admin | Member who also manages invitations, group rules and reported content |
-| ROLE-PA | Platform admin | Handles platform parameters and escalated reports |
+## 3. Roles and permissions
 
-Full matrix in [Solution design › Permissions](06-solution-design.md#2-roles-and-permissions).
+### Roles
+| ID | Role | Purpose | Who holds it | Several at once |
+|---|---|---|---|---|
+| ROLE-MB | Member | Lends and borrows inside their groups | every user, on joining a group | — |
+| ROLE-GA | Group admin | A member who also manages invitations, members, group rules and reported content | the group's creator, then members named by a group admin | yes: also a member, and held per group (section 6) |
+| ROLE-PA | Platform admin | Handles platform parameters and escalated reports | the platform team, assigned outside the app | no: platform admins have no member account with the same identity |
+
+### Permission matrix
+The only matrix of the project; Solution design § 2 states how it is enforced.
+
+| Action | ROLE-MB | ROLE-GA | ROLE-PA |
+|---|---|---|---|
+| Send a request (F-03) | ✓ same group, no overdue loan | ✓ same conditions | — |
+| Accept / decline a request | ✓ own items only | ✓ own items only | — |
+| Cancel own pending request | ✓ | ✓ | — |
+| Change PAR-02 | — | ✓ own groups | — |
+| Change PAR-03 | — | — | ✓ |
+| Remove an item from the group | own items | ✓ (R-12, logged) | ✓ |
+| Read a reported chat message | — | — | ✓ (R-13, logged with reason) |
+| View Service status, run a check | — | — | ✓ |
+| Make a member group admin, or revoke it | — | ✓ own groups | — |
+| Remove a member from the group | — | ✓ own groups (sensitive) | — |
+| Leave a group | ✓ | ✓ unless the last group admin (R-15) | — |
+
+### Ownership rules
+- The **owner** of an item edits or withdraws it, answers requests (accept, decline, suggest dates) and confirms the return.
+- The **borrower** cancels their own pending request (R-08) and confirms the pick-up.
+- Nobody acts on behalf of another member. A group admin can remove someone else's item from the group (R-12) but cannot edit it or act on its loans.
+
+### Role lifecycle
+- Joining a group makes a user ROLE-MB in that group (R-03). Creating a group makes them its first ROLE-GA.
+- A group admin can make another member group admin, or revoke it, in their own groups. Nobody can make themselves admin.
+- Leaving a group or being removed: R-14 applies. Revoking ROLE-GA keeps the person a member; their past admin actions stay in the audit log.
+- **R-15** Every group always has at least one group admin. The last one cannot leave, be removed or step down without first naming another admin (P-08).
+
+### Sensitive actions
+| Action | Safeguard | Audit |
+|---|---|---|
+| Remove a member from the group | confirmation with a reason, shown to the removed member | actor, member, reason, time |
+| Remove someone else's item (R-12) | confirmation with a reason | actor, item, owner, reason, time |
+| Read a reported chat message (R-13) | allowed only on reported messages; reason required | actor, message, reason, time |
+
+### Data visibility per role
+- Members see the approximate distance only; the exact address goes to the counterpart once a loan is accepted (section 7).
+- The reliability record (F-09) is visible to group members as totals only (VIS-05).
+- Group admins see reports about content in their groups; platform admins see a private message only when it is reported (R-13).
+
+Roles are held per group (section 6). Platform admins are separate from the roles inside groups, and their access to private content is limited and logged (F-10).
 
 ## 4. Feature list
 Usage columns feed the [navigation map](04-mockups.md#navigation-map). MB = member, GA = group admin, PA = platform admin.
@@ -34,7 +76,7 @@ Usage columns feed the [navigation map](04-mockups.md#navigation-map). MB = memb
 | ID | Feature | Roles | Frequency | Situation | External entry | Screens | Processes |
 |---|---|---|---|---|---|---|---|
 | F-01 | Account and profile | MB, GA | occasional | standalone | — | S-01, S-11 | — |
-| F-02 | Neighbourhood groups | MB, GA | rare | standalone | invitation link | S-10 | P-01 |
+| F-02 | Neighbourhood groups | MB, GA | rare | standalone | invitation link | S-10 | P-01, P-08 |
 | F-03 | **Borrow an item** | MB, GA | weekly | standalone | shared item link; N-03 for the owner | S-02, S-04, S-05, S-07, S-08 | P-03 |
 | F-04 | Lend an item (catalogue) | MB, GA | occasional | standalone | — | S-03, S-04 | P-02 |
 | F-05 | Loan lifecycle | MB, GA | weekly; daily during a loan | follows F-03 | N-05, N-06, N-07 | S-06, S-08 | P-04, P-05 |

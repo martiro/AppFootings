@@ -40,7 +40,7 @@ Decided before drawing the screens, from the usage columns of the [Master featur
 
 ### Role differences
 - **Member (ROLE-MB):** the tab bar above. In Group settings (S-10) the rules are read-only.
-- **Group admin (ROLE-GA):** the same tab bar. In S-10 of the groups they administer, the rules become editable and two more entries appear: *Invitations to confirm* and *Reported content*. They are hidden for members, who can never use them.
+- **Group admin (ROLE-GA):** the same tab bar. In S-10 of the groups they administer, the rules become editable and three more entries appear: *Members* (make admin, remove, P-08), *Invitations to confirm* and *Reported content*. They are hidden for members, who can never use them.
 - **Disabled, not hidden:** "Request to borrow" on S-04 stays visible but disabled, with the reason, when the member has an overdue loan (R-09), because the member can do it again later.
 - **Platform admin (ROLE-PA):** works in the admin console only.
 
