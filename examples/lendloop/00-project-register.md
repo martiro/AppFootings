@@ -10,6 +10,7 @@ Working tool maintained by AppFootings. Not a deliverable. It is an editable doc
 | Level | **Standard** |
 | Reason | Several roles with hand-offs between people, personal and location data, user-generated content, no monetisation in the first release |
 | Active triggers | personal data → full GDPR + data lifecycle · several roles and hand-offs → Roles and permissions section of the Master + Processes · user-generated content (item photos, descriptions) → DSA notice and action · behaviour to tune without releases → parameters · service for many users → platform admin console (F-10) in phase 1 · members in several groups → visibility matrix (VIS-01 to VIS-05), group selector as context switcher |
+| Languages | Deliverables: English · App: English only in the first release · Code: English |
 
 ## Documents
 

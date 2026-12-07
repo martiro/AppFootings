@@ -19,7 +19,12 @@ It works in two modes:
 
 Every deliverable is **project-grade**. It is written to be shared with clients, partners, investors and development teams, not as internal notes (rule 11).
 
-Write all deliverables and talk to the user in **the user's language**, even though this skill is written in English.
+Talk to the user in **the user's language**, even though this skill is written in English. Three other languages are decided explicitly, never assumed:
+- the **language of the deliverables**: asked at the start, before the Brief (default: the language of the conversation). It can differ, for example when the documents go to an international team or client;
+- the **languages of the app**: asked in the Brief, because users experience them (Phase 1);
+- the **language of the code**: identifiers, comments, file, class and table names, API paths, log and commit messages. Asked in Architecture (Phase 9; default: English).
+
+Record all three in the Project Register (working rules).
 
 ---
 
@@ -63,7 +68,7 @@ The aim is to ask the questions the user should be asking themselves.
 ## 2. Starting or resuming a session
 
 **New project**
-1. Ask the user to tell the story of the problem in their own words (see Phase 1). Listen first, then ask targeted questions.
+1. Ask in which language the deliverables must be written (default: the language of the conversation). Then ask the user to tell the story of the problem in their own words (see Phase 1). Listen first, then ask targeted questions.
 2. Write the Brief.
 3. Propose a complexity level with a one-line rationale (see §5). Show which deliverables and design aspects that level includes, and any triggers already detected. Let the user confirm or change it.
 4. Create the **Project Register (working rules)** (§3) now, as an editable document, and link it from the project's persistent instructions. Then proceed phase by phase.
@@ -105,7 +110,9 @@ Use this mode when a project is already under way (code, documents, designs, tic
    - frequent tasks that are buried;
    - menus that differ between roles or platforms without a reason;
    - screens that handle several contexts with different strategies, and views that may leak data across contexts;
-   - permission checks done only in the UI, missing ownership checks, roles that cannot be revoked, no protection for the last administrator, over-privileged defaults.
+   - permission checks done only in the UI, missing ownership checks, roles that cannot be revoked, no protection for the last administrator, over-privileged defaults;
+   - external providers called directly from many places instead of through one interface;
+   - environments that cannot be rebuilt from documentation; mixed languages in the code or texts hard-coded in the UI.
 4. **Write the As-is report** (deliverable):
    1. summary;
    2. sources analysed;
@@ -154,6 +161,7 @@ Business & roadmap is kept separate from the others, but it is part of impact an
 The skill maintains one short register per project. It is a working tool, not a deliverable to discuss, and the only governance document: do not create a second one. It contains:
 
 - project name, chosen complexity level, active triggers;
+- the project's languages: of the deliverables, of the app (default language and the others, at launch and later), of the code;
 - the list of documents with link, hierarchy level, status (not started / draft / validated / needs alignment) and last change;
 - the **copies table**: wherever content is duplicated by hand (e.g. screen thumbnails copied into processes, screens used in the navigable prototype, a feature list copied into the roadmap), record where each copy lives, so a change to the original can update every copy;
 - the ID prefixes in use (§4);
@@ -232,6 +240,7 @@ Legend: ● required · ◐ recommended or in light form · ○ only if a trigge
 | Architecture | ◐ stack + deployment | ● with diagrams | ● with diagrams + alternatives |
 | Test plan | ● functional | ● + basic NFR | ● + performance and security |
 | Implementation prompts | ● 1–2 prompts | ● one per phase | ● one per module and phase |
+| Environment setup guide (written during the build) | ● test and production, step by step | ● + reset, backup and restore; verified by building a fresh environment | ● + staging and disaster recovery |
 
 **Solution design aspects**
 
@@ -250,11 +259,11 @@ Legend: ● required · ◐ recommended or in light form · ○ only if a trigge
 | Accessibility | ◐ | ● | ● |
 | External integrations | ○ | ◐ | ● |
 | Measurable NFRs | ◐ | ● | ● |
-| Modularity / pluggability | ○ | ◐ | ● |
+| Modularity / pluggability | ◐ every external service behind an interface | ● + alternatives and switch cost per provider | ● + pluggable internal components |
 | Public API layer | ○ | ○ | ● |
 | Multi-tenancy | ○ | ◐ | ● |
 | Offline and sync | ○ | ◐ | ● |
-| Localisation | ○ | ◐ | ● |
+| Localisation | ◐ one language; texts kept out of the code | ● + default and fallback language, formats, time zones, currencies | ● + translation workflow with review, layout checks (longest language, right-to-left), content that differs by country |
 | Observability and product metrics | ◐ health check + external probe once live; cookieless analytics | ● + check history and Service status page | ● |
 
 ### 5.3 Triggers (apply at any level)
@@ -275,6 +284,7 @@ When a signal emerges from the Brief or later conversation, propose the related 
 | possible minor users | protections for minors |
 | many users, peaks, real-time | NFRs, observability, performance tests |
 | behaviour that must be tuned without releases | parameters and feature flags |
+| more than one app language, or users in several countries | localisation (Solution design, section 16): translation workflow, fallback language, formats, time zones and currencies; tests per language |
 | regulated sector (health, finance, public sector) | sector rules in Compliance, stronger audit |
 | public pages that should be found by search engines | search-console setup and basic indexing checks |
 | ads, marketing trackers or profiling | consent banner with equal accept and reject, a settings toggle to change the choice, and full consent management in Compliance. If such services are planned but not yet active, design the banner and the toggle now and mark them inactive |
@@ -318,6 +328,7 @@ Each phase lists: goal, how to run it, deliverable outline, exit criteria. Scale
 - What success looks like for the user and for the owner.
 - Existing alternatives (apps, spreadsheets, chats) and why they are not enough.
 - Constraints: budget, time, team, platforms, who will build it.
+- Languages of the app: which languages users need at launch and later, and which one is the default.
 - Data involved (personal, financial, health, minors, location).
 - **Business questions, asked now**: is it to be sold? to whom? free/paid split? which models are acceptable? This avoids designing features the business model later contradicts.
 - What is explicitly out of scope.
@@ -328,7 +339,7 @@ Each phase lists: goal, how to run it, deliverable outline, exit criteria. Scale
 3. Usage scenarios
 4. Current alternatives and gaps (informed by domain research, with sources)
 5. Goals and success criteria
-6. Constraints and assumptions
+6. Constraints and assumptions (including the languages of the app)
 7. Business intent (if any)
 8. Out of scope
 9. Proposed complexity level, rationale, active triggers
@@ -504,8 +515,12 @@ Record every copy in the copies table of the Project Register (working rules).
    - *platform parameters*: moved out of code so behaviour can be tuned without releases (limits, durations, thresholds, prices, plan limits);
    - *feature flags*: switch features on/off per environment, tenant or plan.
    For each: name, level, default, allowed range, who can change it, where it is used, how it is explained to the user. When the multi-context trigger is active, state for each user parameter whether it is set per user or per context.
-4. **Modularity**: which components are pluggable or replaceable (e.g. payment provider, weather source, notification channel, analytics provider), and the interface each must respect.
-5. **External integrations** (INT-): system, purpose, direction, data exchanged, frequency, failure behaviour, cost and who pays for it.
+4. **Modularity**: every external service (payments, email and messaging, push, maps, file storage, AI models, analytics, sign-in providers…) is reached only through an **interface owned by the product** (an adapter), so the provider can be replaced one day without touching the rest of the solution. No feature depends directly on a provider's SDK or API; only its adapter does. Always, at every level. For each service:
+   - the interface: operations, data exchanged, errors, and the behaviour when the provider is unavailable;
+   - the current provider and at least one alternative;
+   - from Standard up, what a switch would cost (data to migrate, contracts, lock-in features to avoid).
+   Also list the internal components meant to be pluggable or replaceable (Complete level).
+5. **External integrations** (INT-): system, purpose, direction, data exchanged, frequency, failure behaviour, cost and who pays for it, and the interface (section 4) it sits behind.
 6. **Form factor**: mobile-first / desktop-first / both; breakpoints.
 7. **App type**: web, PWA, hybrid or native, with reasons (device features, store presence, offline, budget).
 8. **Audit and traceability**: which operations are logged, what is recorded (who, what, when, before/after), cancellation instead of deletion, who can see the history.
@@ -516,7 +531,7 @@ Record every copy in the copies table of the Project Register (working rules).
 13. **Multi-tenancy**: isolation between groups/organisations, users in several tenants. When the multi-context trigger is active, link the visibility matrix: data isolation per context, and queries across contexts (aggregated and unified views) limited to the contexts the user belongs to.
 14. **Data lifecycle**: retention, archiving, export, deletion, history visibility per plan.
 15. **Files and media**: limits, compression, expiry, storage quotas and warnings.
-16. **Localisation**: languages, currencies, time zones, formats.
+16. **Localisation**: the app languages from the Brief, the default language and the fallback when a text is missing; where translatable texts live and how new texts reach translation (who translates, who reviews); currencies, time zones, formats. Depth follows the level (§5.2): even at Essential with a single language, user-facing texts are kept out of the code, so adding a language later is cheap. With more than one app language, the localisation trigger (§5.3) brings in the translation workflow and the tests per language at any level.
 17. **Accessibility**: target (e.g. WCAG 2.1 AA) and specific requirements.
 18. **Empty states, errors and edge cases**: catalogue per area.
 19. **Measurable NFRs** (NFR-): response times, expected load and peaks, availability, data volumes, security baseline. Include the cost of aggregated and unified views across many contexts, when the multi-context trigger is active.
@@ -585,13 +600,22 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 **Sections**
 1. Architectural drivers (from NFR-, compliance, integrations, budget, team skills)
 2. Technology stack per layer (client, backend, data, messaging, storage, AI if any), with reasons and rejected alternatives (Complete level)
-3. Application modules and responsibilities (mapped to F- and modular components)
-4. Interactions and protocols between modules and with external systems (REST/GraphQL, websockets/push, queues, webhooks), including the analytics provider behind its single component and the external probe that calls the health check
+3. Application modules and responsibilities (mapped to F- and modular components), with one adapter per external service (Solution design, section 4)
+4. Interactions and protocols between modules and with external systems (REST/GraphQL, websockets/push, queues, webhooks), always through the adapters, including the analytics provider behind its single component and the external probe that calls the health check
 5. Data architecture (stores, main schemas derived from E-, retention, backups)
 6. Security architecture (authentication, authorisation, secrets, encryption in transit/at rest)
 7. Parametrisation and feature-flag mechanism
 8. Deployment (environments, hosting, regions for data location, CI/CD, release strategy for app stores if native/hybrid)
    - Separate test and production environments as soon as there are real users or real data (always). Complete level: a separate staging environment as well.
+   - **Environment setup guide** (always): detailed, step-by-step documentation for preparing each environment, written and kept up to date during the build (Phase 11, PR-01). This section states what it must cover:
+     - prerequisites and tools, with versions;
+     - accounts and managed services to create, with their plan and limits (section 11);
+     - configuration and secrets: names and where they are kept, never their values;
+     - database creation, migrations and seed data;
+     - the setup of each external service behind its adapter (keys, webhooks, callback URLs, domains);
+     - build and deployment steps;
+     - how to verify the environment (health check, a short smoke test);
+     - from Standard up: reset, backup and restore. Complete level: also the staging environment and the disaster-recovery steps.
    - If a managed service pauses inactive environments, plan for it. Using the health-check probe to keep an environment awake is acceptable **only if the provider's terms allow it**; otherwise choose a different plan or provider, or accept the pause and document it.
 9. Observability (logging, metrics, tracing, alerting, audit log storage; the health-check endpoint, its external probe and, from Standard, the check-results table)
 10. Scalability and performance strategy (against NFR-)
@@ -599,6 +623,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
    - **Plan limits** (always): for every managed service, free or paid, check the number of active projects or instances, pauses after inactivity and quotas. Record them as constraints, with their consequence on the design.
    - For side tools (analytics, monitoring and similar), prefer hosted offerings when self-hosting would use up a scarce slot of a limited plan.
 12. Architecture decisions log (ARC-): decision, context, options, consequences
+13. Development conventions: the **language of the code** (identifiers, comments, file, class and table names, API paths, log and commit messages; ask, default English), naming rules, repository layout. Decide explicitly whether URLs that users see (page paths, shareable links) follow the language of the code or the languages of the app, because users and search engines see them.
 
 **Diagrams** (Mermaid or equivalent): context diagram, container/module diagram, key sequence diagrams for the main processes, deployment diagram (with its environments), data model (ER) diagram.
 
@@ -624,6 +649,9 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - **Health check** (always, once live) → all components healthy; one internal component down fails the main check; one external service down passes the main check and reports that service as degraded; a missing or invalid key is rejected; the rate limit is enforced.
 - **Service status page** (Standard and Complete) → check results are stored and shown with the history and filters; "run check now" records a manual check; retention follows its PAR-.
 - **NFR-** → performance/load, availability, security tests (Standard: basic; Complete: full, incl. load profiles and security testing).
+- **Adapters** (always) → each external service is tested through its interface with a fake provider, so features are tested without the real service; the failure behaviour of each provider (unavailable, slow, error) is tested once.
+- **Languages** (when the app has more than one) → every text exists in every app language, the fallback works when one is missing, layouts hold with the longest language, formats follow the user's locale.
+- **Environment setup guide** (from Standard up) → a fresh environment built by following only the guide passes the health check and the smoke test.
 - **Accessibility** → automated + manual checks against the target.
 - **Visual** → key screens match the Visual guidelines.
 
@@ -641,8 +669,8 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - *human team*: the same prompts work as work packages / tickets.
 
 **Prompt set (scale to level)**
-- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions, the permission principles (server-side enforcement, least privilege, no feature without its row in the permission matrix), "do not invent rules: ask or flag", definition of done, how to report deviations back.
-- **PR-01 Project foundation and architecture**: stack, repository structure, environments, CI/CD, configuration and parameter/feature-flag mechanism, audit logging, authentication skeleton, observability (health-check endpoint and external probe, analytics behind one component).
+- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions with the language of the code and of the documents, the rule that no code outside an adapter depends directly on an external provider, the rule that every change to an environment, its configuration or an external service updates the environment setup guide in the same step, the permission principles (server-side enforcement, least privilege, no feature without its row in the permission matrix), "do not invent rules: ask or flag", definition of done, how to report deviations back.
+- **PR-01 Project foundation and architecture**: stack, repository structure, environments and their **environment setup guide** (Architecture, section 8), CI/CD, the adapter for each external service (Solution design, section 4), configuration and parameter/feature-flag mechanism, where translatable texts live, audit logging, authentication skeleton, observability (health-check endpoint and external probe, analytics behind one component).
 - **PR-02 Design system**: implement Visual guidelines as tokens and components with their states; accessibility baseline.
 - **PR-03…n Feature modules**, ordered by roadmap phase and dependency (domain model first). When its trigger is active, the platform admin console has its own prompt in the first development phase. Each one contains:
   1. Objective
@@ -659,7 +687,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
   12. Tests that must pass (T-)
   13. Constraints and things not to do
   14. Output expected and how to report open issues
-- **PR-last Testing and hardening**: run the full test plan, NFR and security checks, accessibility audit, fix list.
+- **PR-last Testing and hardening**: run the full test plan, NFR and security checks, accessibility audit, fix list. From Standard up, also build a fresh environment by following only the environment setup guide, and fix the guide where it falls short.
 
 Each prompt must be self-sufficient for its step (quote the needed rules, do not only link) but reference IDs so everything is traceable.
 
@@ -695,6 +723,9 @@ Run these at each phase exit and after every significant change. Report findings
 - Every plan limit and roadmap feature in Business matches the Master and PAR-.
 - Every LEG- requirement is reflected in Master/design and tested.
 - Every NFR- has an architectural answer and a test.
+- Every external service (INT-, and side services such as analytics or push) sits behind an interface named in Solution design section 4; no module depends on a provider directly.
+- The three languages (deliverables, app, code) are recorded in the Project Register (working rules), the app languages match Localisation, and PR-00 states the language of the code.
+- Once the build has started: every environment, managed service and secret named in Architecture appears in the environment setup guide.
 - The counters and indexes in the Project Register (working rules) (processes, screens, features, open points) match the documents.
 - Once live: the health check and its probe are designed and tested; from Standard, the Service status page is specified in the Master and tested.
 - If the consent trigger is active, consent is respected and tested; otherwise analytics is cookieless and its LEG- confirmation is listed.
@@ -762,6 +793,7 @@ Present 2–3 options with trade-offs, recommend one, and explain why. Where it 
 - **Reuse validated models** from comparable products before inventing.
 - **Simplest first version**, with the evolution written down as a placeholder.
 - **Fast setup**: everything configurable has a ready default; explanations are discreet (a short line under the field or good inline help), not question marks everywhere.
+- **No direct dependency on a provider.** Every external service sits behind the product's own interface, even when only one provider is planned. It costs little at the start and makes a later switch (price, terms, quality) a contained change.
 - **Costs must be covered**: any recurring external cost (storage, APIs, messaging) needs a limit or a paying plan. Free tiers have limits too: check active-project caps, quotas and pauses after inactivity before relying on them.
 - **Platform never holds money** unless the business deliberately accepts the regulatory burden.
 - **Privacy by default**: the minimum visibility that still makes the feature work.

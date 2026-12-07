@@ -14,6 +14,9 @@ Read the [Project register (working rules)](../00-project-register.md) first: it
 ## Glossary
 Group, Item, Request, Loan, Owner, Borrower: see Master § 2. Owner and borrower are positions in a loan, not roles.
 
+## Languages
+Code in English: identifiers, comments, file and table names, API paths, log and commit messages. User-facing texts are never hard-coded: they live in the translation files, English first.
+
 ## IDs
 Requirements use stable IDs: F (feature), R (rule), VIS (visibility across groups), S (screen), P (process), E (entity), PAR (parameter), N (notification), NFR, LEG, ARC, T (test). Reference them in commit messages, code comments on business rules, and test names (`T-031 rejects loans longer than PAR-02`).
 

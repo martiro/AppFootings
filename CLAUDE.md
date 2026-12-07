@@ -46,6 +46,9 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - Navigation and reachability: always this term, never "accessibility" (which means WCAG). The usage columns of the Master feature list, the navigation map as the first section of the Mock-ups (Phase 4), its level row in §5.2, its test rules (Phase 10), coherence checks (§7) and advisor patterns (§9.3)
 - Multi-context visibility: the trigger (§5.3), the VIS- prefix (§4), the visibility matrix and its three strategies (Aggregated, Unified with filter, Segregated) in the Master, their test rules, coherence checks and advisor patterns
 - Roles and permissions: the section in the Master (roles, the single permission matrix, ownership, role lifecycle, administrator guarantee, sensitive actions, data visibility per role), Solution design section 2 as enforcement only, the §5.2 row, the reworded "several roles" trigger, test rules, coherence checks and advisor patterns
+- The three languages (deliverables, app, code): where each is asked (start, Brief, Architecture section 13), the register, the localisation trigger and Solution design section 16
+- Pluggable external services: every external service behind the product's own interface (Solution design sections 4 and 5, Architecture sections 3 and 4, the Modularity row in §5.2, PR-00 and PR-01, test rule, coherence check, advisor pattern)
+- The environment setup guide: what it covers (Architecture section 8), its row in the §5.2 deliverables table, PR-00, PR-01 and PR-last, its test rule and coherence check
 - Install instructions and the skill folder name (also `skills` in `.claude-plugin/plugin.json`; the plugin descriptions follow the SKILL.md `description`)
 
 ### What must stay in sync in the example and the images

@@ -74,7 +74,7 @@ Every document is **project-grade**: it can go to a client, a partner, an invest
 - terminology is consistent;
 - every deliverable comes in a shareable format: a living document, a design file, a prototype link, or a PDF export.
 
-AppFootings talks to you and writes its documents **in your language**. The skill itself is written in English.
+AppFootings talks to you **in your language**, and it asks three language questions instead of assuming the answers: which language the documents are written in (they may go to an international team), which languages the app is translated into, and which language the code uses (names, comments, API paths, commit messages). The skill itself is written in English.
 
 ---
 
@@ -105,7 +105,7 @@ Each phase produces one deliverable, and each deliverable builds on the ones bef
 Reads your code, documents and tickets, and reconstructs what the solution already does: features, roles, states, rules, screens and integrations. Every item is tagged with where it was found. It also lists where the code and the documents disagree. [More below](#reverse-analysis-adopt-it-mid-project).
 
 **1. Problem story → Brief**
-You tell the story of the problem, ideally by voice, and AppFootings asks targeted questions while it researches the domain. The Brief covers the problem, users and primary target, scenarios, alternatives, goals, constraints, business intent, out of scope and the proposed level.
+You tell the story of the problem, ideally by voice, and AppFootings asks targeted questions while it researches the domain. The Brief covers the problem, users and primary target, scenarios, alternatives, goals, constraints (including the languages of the app), business intent, out of scope and the proposed level.
 
 **2. Functional analysis → Master**
 Defines what the solution does, feature by feature, with rules, edge cases and defaults. For each feature it also records who uses it, how often, in which situation and whether it must be reachable from outside the app: the inputs for the navigation. When users can belong to several groups, workspaces or accounts, it adds a **visibility matrix** (`VIS-`). It holds the glossary, the open points and the **roles and permissions**: who can do what is a functional decision, so it is taken here, not in the technical design. The section covers the permission matrix (role × action, with conditions such as "only on own items"), ownership rules, how roles are granted and revoked, the guarantee that the last administrator can never leave without handing over, sensitive actions and what each role can see. **It is the source of truth:** every other document derives from it.
@@ -122,7 +122,7 @@ Describes each end-to-end flow step by step, from a real entry point of the navi
 **6. Solution design → Solution design**
 Decides how the solution is structured:
 - domain model and states, how permissions are enforced (always on the server, least privilege), parameters and feature flags;
-- modularity, integrations, form factor and app type;
+- modularity: every external service (payments, email, maps, storage, AI, analytics…) sits behind the product's own interface, so the provider can be replaced without touching the rest; integrations, form factor and app type;
 - audit, APIs, authentication, notifications;
 - offline, multi-tenancy, data lifecycle, media, localisation, accessibility;
 - edge cases, measurable NFRs, observability: a protected health check with an external probe once the service is live, cookieless analytics behind one component, and from Standard a check history shown on a Service status page;
@@ -135,13 +135,13 @@ Spots legal constraints early so they shape the design: GDPR, AI Act, ePrivacy, 
 Defines segments, plans and limits, pricing logic, cost drivers, comparable models and release phases. It is a separate track, written only after the Master converges, but it is checked against everything else.
 
 **9. Technical analysis → Architecture**
-Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams. Test and production are separate as soon as there are real users or data (plus staging at Complete), and the plan limits of every managed service, free or paid, are recorded as constraints.
+Covers stack, modules and protocols, data, security, deployment, observability, scalability, running costs and a decision log, with diagrams. Test and production are separate as soon as there are real users or data (plus staging at Complete), and the plan limits of every managed service, free or paid, are recorded as constraints. It also fixes the language of the code and states what the **environment setup guide** must cover: the step-by-step preparation of each environment, written during the build.
 
 **10. Verification → Test plan**
 Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit), permissions (allowed and denied per role, own versus others' items, every request tested straight against the server, grant and revoke, the last administrator), the navigation map (every feature reachable, frequent tasks within their steps, entry points, role differences; from Standard, a short usability test with target users), the visibility matrix (no leak between contexts) and, when trackers are planned, consent.
 
 **11. Hand-off → Implementation prompts**
-A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team.
+A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team. The foundation prompt also creates the environment setup guide, and every later change to an environment keeps it up to date.
 
 Closing an open point does **not** produce a document. The decision is written into the Master and cascaded to every document it affects.
 
@@ -177,6 +177,7 @@ Not every project needs everything. After the Brief, AppFootings proposes a leve
 | Architecture | ◐ stack + deployment | ● with diagrams | ● with diagrams + alternatives |
 | Test plan | ● functional | ● + basic NFR | ● + performance and security |
 | Implementation prompts | ● 1–2 prompts | ● one per phase | ● one per module and phase |
+| Environment setup guide (written during the build) | ● test and production, step by step | ● + reset, backup and restore; verified by building a fresh environment | ● + staging and disaster recovery |
 
 <details>
 <summary><b>Solution design aspects per level</b></summary>
@@ -196,11 +197,11 @@ Not every project needs everything. After the Brief, AppFootings proposes a leve
 | Accessibility | ◐ | ● | ● |
 | External integrations | ○ | ◐ | ● |
 | Measurable NFRs | ◐ | ● | ● |
-| Modularity / pluggability | ○ | ◐ | ● |
+| Modularity / pluggability | ◐ every external service behind an interface | ● + alternatives and switch cost per provider | ● + pluggable internal components |
 | Public API layer | ○ | ○ | ● |
 | Multi-tenancy | ○ | ◐ | ● |
 | Offline and sync | ○ | ◐ | ● |
-| Localisation | ○ | ◐ | ● |
+| Localisation | ◐ one language; texts kept out of the code | ● + default and fallback language, formats, time zones, currencies | ● + translation workflow with review, layout checks (longest language, right-to-left), content that differs by country |
 | Observability and product metrics | ◐ health check + external probe once live; cookieless analytics | ● + check history and Service status page | ● |
 
 </details>
@@ -223,6 +224,7 @@ If something important comes up, AppFootings proposes the related aspect at any 
 | possible minor users | protections for minors |
 | many users, peaks, real time | NFRs, observability, performance tests |
 | behaviour to tune without releases | parameters and feature flags |
+| more than one app language, or users in several countries | localisation: translation workflow, fallback language, formats, time zones, currencies, tests per language |
 | regulated sector | sector rules, stronger audit |
 | public pages for search engines | search-console setup and basic indexing checks |
 | ads, marketing trackers or profiling | a consent banner with equal accept and reject, a settings toggle, full consent management (designed now, inactive until used) |
@@ -290,6 +292,7 @@ At the end of each phase and after significant changes, AppFootings checks, amon
 - every state and transition exists in the domain model;
 - every default is a parameter with the same value;
 - every compliance requirement and NFR is designed and tested;
+- every external service sits behind an interface, and the three languages are recorded;
 - the register's counters match the documents;
 - the health check, the Service status page and consent (when they apply) are tested, and the admin console scope matches the product's traits;
 - in reverse mode, every as-is finding is resolved or explicitly accepted.
@@ -322,6 +325,7 @@ If the product runs as a service for many users, the admin console goes into the
 - cancel, never delete;
 - silent consent where friction kills usage;
 - reuse validated business models before inventing new ones;
+- no direct dependency on a provider: every external service sits behind the product's own interface, even when only one provider is planned;
 - simplest first version, with the evolution written down;
 - every recurring cost needs a limit or a payer, and free tiers have limits too (project caps, quotas, pauses after inactivity);
 - privacy by default;
@@ -413,11 +417,11 @@ The last phase turns the whole analysis into prompts. AppFootings asks which age
 
 | Prompt | Purpose |
 |---|---|
-| `PR-00` Context and rules | Becomes a permanent rules file (e.g. `CLAUDE.md` / `AGENTS.md`): product summary, glossary, roles, document links, ID scheme, "the Master wins", "never invent rules: ask or flag", definition of done |
-| `PR-01` Foundation | Stack, repo structure, environments, CI/CD, configuration and feature flags, audit logging, auth skeleton, observability (health check and probe, analytics behind one component) |
+| `PR-00` Context and rules | Becomes a permanent rules file (e.g. `CLAUDE.md` / `AGENTS.md`): product summary, glossary, roles, document links, ID scheme, "the Master wins", "never invent rules: ask or flag", the language of the code, no direct dependency on a provider, definition of done (including the environment setup guide kept current) |
+| `PR-01` Foundation | Stack, repo structure, environments and their setup guide, an adapter for each external service, CI/CD, configuration and feature flags, audit logging, auth skeleton, observability (health check and probe, analytics behind one component) |
 | `PR-02` Design system | Visual guidelines as tokens and components with their states; accessibility baseline |
 | `PR-03…n` Feature modules | One per module, in roadmap and dependency order (the admin console, when needed, in the first phase): scope (`F-`), entities and states, rules with defaults, screens, processes, permissions, notifications, parameters, integrations, compliance, NFRs, acceptance criteria, tests to pass, constraints |
-| `PR-last` Hardening | Full test plan, NFR and security checks, accessibility audit, fix list |
+| `PR-last` Hardening | Full test plan, NFR and security checks, accessibility audit, fix list; from Standard, a fresh environment built from the setup guide alone |
 
 Each prompt is **self-sufficient for its step**: it quotes the rules it needs instead of only linking to them. It still references IDs, so everything is traceable.
 
@@ -500,7 +504,7 @@ Let's go through the full analysis before building it.
 ```
 
 AppFootings will:
-1. ask you to tell the story of the problem, then ask targeted questions;
+1. ask which language the documents should be written in, then ask you to tell the story of the problem and follow up with targeted questions;
 2. write the **Brief** and propose a **complexity level**;
 3. move phase by phase, with an exit check at the end of each;
 4. finish with the **implementation prompts**.
@@ -572,7 +576,7 @@ Yes, that is the point. Every document is project-grade, and the navigable proto
 Yes. Choose a lower level, or tell AppFootings you want to skip something. It will list the gaps you are accepting and move on.
 
 **Which language does it use?**
-Yours. The skill is written in English, but it talks to you and writes its documents in your language.
+Yours for the conversation. For the rest it asks: the language of the documents (yours by default), the languages of the app, and the language of the code (English by default). The skill itself is written in English.
 
 ---
 

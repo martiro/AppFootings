@@ -3,6 +3,14 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.4.0] - 2026-12-07
+### Added
+- **Pluggable external services** (always): every external service sits behind an interface owned by the product (an adapter); no feature depends directly on a provider. Solution design sections 4 and 5, Architecture modules and interactions, PR-00 and PR-01, adapter tests with a fake provider, a coherence check, the advisor pattern "No direct dependency on a provider", and a reverse-analysis finding. The Modularity row in §5.2 becomes ◐ at Essential.
+- **Three languages**, asked instead of assumed: the deliverables (at the start, before the Brief), the app (in the Brief) and the code (Architecture, new section 13 "Development conventions", with a decision on user-visible URLs). Recorded in the Project Register (working rules). The three questions are asked at every level. Localisation now scales by level in §5.2: ◐ at Essential (one language, texts kept out of the code), ● at Standard (default and fallback language, formats, time zones, currencies), ● at Complete (translation workflow with review, layout checks, content by country). New trigger: more than one app language or users in several countries.
+- **Environment setup guide**: step-by-step documentation for preparing each environment, specified in Architecture section 8, created by PR-01 and kept current by every change (definition of done in PR-00); from Standard, verified in PR-last by building a fresh environment. New row in the §5.2 deliverables table.
+- Test rules and coherence checks for adapters, languages and the setup guide.
+- LendLoop: the languages in the Project Register and in PR-00.
+
 ## [1.3.1] - 2026-12-04
 ### Fixed
 - Phase 2: the "Roles and permissions" section had split the "Useful prompts to find gaps" list, leaving seven questions under it. They are back in the list.
