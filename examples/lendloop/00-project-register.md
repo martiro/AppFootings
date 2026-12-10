@@ -18,7 +18,7 @@ Working tool maintained by AppFootings. Not a deliverable. It is an editable doc
 |---|---|---|---|
 | 0 | [Brief](01-brief.md) | validated | Scenario 3 added (group admin) |
 | 1 | [Master](02-master.md) | validated | Roles and permissions section with the permission matrix (moved from Solution design), R-15 |
-| 2 | [Visual guidelines](03-visual-guidelines.md) | validated | Semantic colours checked for contrast |
+| 2 | [Visual guidelines](03-visual-guidelines.md) | validated | Design tokens file and asset list added |
 | 2 | [Mock-ups](04-mockups.md) | validated | Navigation map; S-02 and S-06 cite VIS- |
 | 3 | [Processes](05-processes.md) | validated | P-08 Manage group members |
 | 3 | [Navigable prototype](prototype/index.html) | validated | P-03 main path and variant 3a playable; tab bar and group selector clickable |
@@ -45,6 +45,8 @@ Content duplicated by hand. When the original changes, update every copy.
 | Mock-ups › navigation map (tab bar, group selector) | prototype (tab bar and selector hotspots) |
 | Master › feature list | Roadmap › phase tables |
 | Solution design › parameters table | PR-05 (quoted values) |
+| Visual guidelines › values | `design/tokens.json` (hand-off kit) |
+| Mock-ups › screen drawings | `design/mockups/` (hand-off kit) |
 | Master › permission matrix | PR-05 (quoted rows) |
 
 ## Working rules

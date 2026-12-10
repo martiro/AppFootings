@@ -111,7 +111,7 @@ You tell the story of the problem, ideally by voice, and AppFootings asks target
 Defines what the solution does, feature by feature, with rules, edge cases and defaults. For each feature it also records who uses it, how often, in which situation and whether it must be reachable from outside the app: the inputs for the navigation. When users can belong to several groups, workspaces or accounts, it adds a **visibility matrix** (`VIS-`). It holds the glossary, the open points and the **roles and permissions**: who can do what is a functional decision, so it is taken here, not in the technical design. The section covers the permission matrix (role × action, with conditions such as "only on own items"), ownership rules, how roles are granted and revoked, the guarantee that the last administrator can never leave without handing over, sensitive actions and what each role can see. **It is the source of truth:** every other document derives from it.
 
 **3. Visual language → Visual guidelines**
-Fixes the style before any screen is drawn: base system, palette, typography, spacing, components and their states, motion, copy and accessibility. AppFootings helps you set it up from reference apps you like and recommends design tools.
+Fixes the style before any screen is drawn: base system, palette, typography, spacing, components and their states, motion, copy and accessibility. It also produces a **design tokens file** with the exact values, which the code imports, and the list of **assets** (logo, fonts with their licence, icons, illustrations). AppFootings helps you set it up from reference apps you like and recommends design tools.
 
 **4. User experience → Mock-ups**
 Starts with a **navigation map**: the primary navigation, where each feature lives, how many steps the frequent tasks take, what each role sees, the entry points from notifications and links, and the context switcher when there is one. Then one section per screen: the drawing, *What it covers* (features, rules, parameters and visibility decisions by ID) and *How it works* (where the screen sits in the navigation, interactions, states, edge cases). It makes the analysis tangible and tests the Master against real screens.
@@ -141,7 +141,7 @@ Covers stack, modules and protocols, data, security, deployment, observability, 
 Derives tests almost automatically from processes, rules, permissions, states, parameters, notifications, compliance and NFRs, so every requirement is verifiable. That includes the health check (a component down, an external service degraded, key and rate limit), permissions (allowed and denied per role, own versus others' items, every request tested straight against the server, grant and revoke, the last administrator), the navigation map (every feature reachable, frequent tasks within their steps, entry points, role differences; from Standard, a short usability test with target users), the visibility matrix (no leak between contexts) and, when trackers are planned, consent.
 
 **11. Hand-off → Implementation prompts**
-A permanent rules file plus one prompt per module and phase. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team. The foundation prompt also creates the environment setup guide, and every later change to an environment keeps it up to date.
+A permanent rules file plus one prompt per module and phase, delivered as a **hand-off kit** together with the documents, the design tokens, the assets, the mock-up images and the prototype link, so the look & feel reaches the code intact. Each prompt carries its scope, rules, screens, acceptance criteria and tests, ready for a coding agent or a team. The foundation prompt also creates the environment setup guide, and every later change to an environment keeps it up to date.
 
 Closing an open point does **not** produce a document. The decision is written into the Master and cascaded to every document it affects.
 
@@ -293,6 +293,7 @@ At the end of each phase and after significant changes, AppFootings checks, amon
 - every default is a parameter with the same value;
 - every compliance requirement and NFR is designed and tested;
 - every external service sits behind an interface, and the three languages are recorded;
+- the Visual guidelines and the tokens file hold the same values, and the hand-off kit contains them with the assets;
 - the register's counters match the documents;
 - the health check, the Service status page and consent (when they apply) are tested, and the admin console scope matches the product's traits;
 - in reverse mode, every as-is finding is resolved or explicitly accepted.
@@ -417,9 +418,9 @@ The last phase turns the whole analysis into prompts. AppFootings asks which age
 
 | Prompt | Purpose |
 |---|---|
-| `PR-00` Context and rules | Becomes a permanent rules file (e.g. `CLAUDE.md` / `AGENTS.md`): product summary, glossary, roles, document links, ID scheme, "the Master wins", "never invent rules: ask or flag", the language of the code, no direct dependency on a provider, definition of done (including the environment setup guide kept current) |
+| `PR-00` Context and rules | Becomes a permanent rules file (e.g. `CLAUDE.md` / `AGENTS.md`): product summary, glossary, roles, document links, ID scheme, "the Master wins", "never invent rules: ask or flag", the language of the code, no direct dependency on a provider, the design rules (only design-system tokens and components, nothing hard-coded, follow the mock-ups), the kit contents, definition of done (including the environment setup guide kept current) |
 | `PR-01` Foundation | Stack, repo structure, environments and their setup guide, an adapter for each external service, CI/CD, configuration and feature flags, audit logging, auth skeleton, observability (health check and probe, analytics behind one component) |
-| `PR-02` Design system | Visual guidelines as tokens and components with their states; accessibility baseline |
+| `PR-02` Design system | Run before the features: imports the tokens and assets from the kit and quotes their values; every component with all its states, on a reference page to compare with the Visual guidelines; accessibility baseline |
 | `PR-03…n` Feature modules | One per module, in roadmap and dependency order (the admin console, when needed, in the first phase): scope (`F-`), entities and states, rules with defaults, screens, processes, permissions, notifications, parameters, integrations, compliance, NFRs, acceptance criteria, tests to pass, constraints |
 | `PR-last` Hardening | Full test plan, NFR and security checks, accessibility audit, fix list; from Standard, a fresh environment built from the setup guide alone |
 
@@ -539,6 +540,8 @@ The visual guidelines matter: they are what keeps the mock-ups and the built pro
 - 3–5 apps or sites you like, with screenshots if you can, and what you like about each;
 - any brand assets you already have (logo, colours, fonts, tone of voice);
 - a base to start from: Material Design, Apple's Human Interface Guidelines, a web component kit, or a custom style.
+
+Once you approve the style, the values go into a tokens file and the assets are listed, so the build applies exactly what you chose instead of reinterpreting a description.
 
 It will also recommend design-oriented skills (frontend design, design system, accessibility review) if they are available in your setup.
 

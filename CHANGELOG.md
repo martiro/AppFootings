@@ -3,6 +3,17 @@
 All notable changes to AppFootings. Versions follow [semver](https://semver.org/):
 major for changes to phases, document hierarchy or ID scheme; minor for new aspects, triggers or advisor patterns; patch for wording.
 
+## [1.5.0] - 2026-12-10
+### Added
+- **The look & feel reaches the build.** Visual guidelines gain item 11, a design tokens file with the exact values that the code imports, and item 12, the assets (logo, fonts with licence, icons, illustrations). Both apply at every level, Essential included.
+- **Hand-off kit** in Phase 11: rules file, prompts, deliverables as files or exports, design tokens and assets, mock-up images, prototype link and Project Register, placed in the repository for coding agents.
+- PR-00 carries the design rules (only tokens and design-system components, nothing hard-coded, follow the mock-ups, report deviations) and lists the kit. PR-02 runs before the features, quotes the token values and builds a component reference page. Feature prompts attach their mock-ups and use only design-system components.
+- The Visual test rule checks screens against their mock-ups and finds values outside the tokens; a new coherence check; a reverse-analysis finding for hard-coded styles; the final summary names the kit.
+- LendLoop: Visual guidelines § 11–12, the kit in the prompts README and PR-00, two copies-table rows.
+
+### Changed
+- Phases at a glance: the Hand-off line mentions the kit.
+
 ## [1.4.0] - 2026-12-07
 ### Added
 - **Pluggable external services** (always): every external service sits behind an interface owned by the product (an adapter); no feature depends directly on a provider. Solution design sections 4 and 5, Architecture modules and interactions, PR-00 and PR-01, adapter tests with a fake provider, a coherence check, the advisor pattern "No direct dependency on a provider", and a reverse-analysis finding. The Modularity row in §5.2 becomes ◐ at Essential.

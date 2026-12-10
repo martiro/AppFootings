@@ -22,7 +22,7 @@ Transitions are listed in Solution design § 1. Reject any other transition.
 - Edge cases: an item withdrawn while requests are pending → those requests are cancelled and N-05 is sent. Accepting one request automatically declines overlapping ones ("dates no longer available").
 
 ## 5. Screens
-Build S-04 (request part), S-05 and S-07, plus the confirmation state of S-08, as drawn in `docs/analysis/04-mockups.md` and the P-03 screen sequence. Use only Visual guidelines components: status chips, availability strip, warning info box. Place them as in the navigation map (first section of the Mock-ups): S-04 is reached from the Nearby tab (S-02) or a shared item link, S-07 from N-03 or My loans › Lending. The request flow follows VIS-01 (nearby items filtered by the current group or all groups) and VIS-02 (the request then appears in the member's single My loans list). Permissions are checked against the role in the group concerned.
+Build S-04 (request part), S-05 and S-07, plus the confirmation state of S-08, as drawn in `docs/analysis/04-mockups.md` (images in `design/mockups/`) and the P-03 screen sequence, with the tokens from `design/tokens.json`. Use only Visual guidelines components: status chips, availability strip, warning info box. Place them as in the navigation map (first section of the Mock-ups): S-04 is reached from the Nearby tab (S-02) or a shared item link, S-07 from N-03 or My loans › Lending. The request flow follows VIS-01 (nearby items filtered by the current group or all groups) and VIS-02 (the request then appears in the member's single My loans list). Permissions are checked against the role in the group concerned.
 
 ## 6. Process
 P-03 steps 1–4 and variants 2a, 3a, 3b, 3c.

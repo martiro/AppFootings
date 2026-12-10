@@ -49,6 +49,7 @@ Every change starts in `SKILL.md` (unless it only concerns docs or the example) 
 - The three languages (deliverables, app, code): where each is asked (start, Brief, Architecture section 13), the register, the localisation trigger and Solution design section 16
 - Pluggable external services: every external service behind the product's own interface (Solution design sections 4 and 5, Architecture sections 3 and 4, the Modularity row in §5.2, PR-00 and PR-01, test rule, coherence check, advisor pattern)
 - The environment setup guide: what it covers (Architecture section 8), its row in the §5.2 deliverables table, PR-00, PR-01 and PR-last, its test rule and coherence check
+- The look & feel hand-off: Visual guidelines items 11 (design tokens file) and 12 (assets), the hand-off kit in Phase 11, the design rules in PR-00, PR-02 run first and quoting the tokens, feature prompts with their mock-ups, the Visual test rule, coherence check and §11 Finishing
 - Install instructions and the skill folder name (also `skills` in `.claude-plugin/plugin.json`; the plugin descriptions follow the SKILL.md `description`)
 
 ### What must stay in sync in the example and the images

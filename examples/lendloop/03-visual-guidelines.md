@@ -40,3 +40,25 @@ Disabled buttons show the reason underneath. Confirmations say what happens next
 
 ## 10. Accessibility
 Touch targets of at least 44 px, Dynamic Type support, and colour never used alone (chips always carry text).
+
+## 11. Design tokens
+Every value in this document is also in `design/tokens.json`, which the app imports; the two always hold the same values. Excerpt:
+
+```json
+{
+  "color": { "primary": "#0E8C8C", "ink": "#1B2430", "muted": "#6B7785", "surface": "#F5F7FA",
+             "success": "#2E9E6A", "danger": "#D64545", "warning": "#E8A33D" },
+  "font": { "family": "Inter", "title": { "size": 22, "weight": 700 }, "button": { "size": 15, "weight": 600 },
+            "body": { "size": 14, "weight": 400 } },
+  "space": { "unit": 8 },
+  "radius": { "card": 16, "chip": 12 }
+}
+```
+
+## 12. Assets
+| Asset | Source | Where |
+|---|---|---|
+| Logo (full, icon, monochrome) | designed for LendLoop | `design/assets/logo/` |
+| Inter font | open licence (SIL OFL) | `design/assets/fonts/` |
+| Line icon set, category icons | open-source icon set (MIT) | `design/assets/icons/` |
+| Empty-state illustrations | designed for LendLoop | `design/assets/illustrations/` |

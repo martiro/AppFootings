@@ -112,7 +112,8 @@ Use this mode when a project is already under way (code, documents, designs, tic
    - screens that handle several contexts with different strategies, and views that may leak data across contexts;
    - permission checks done only in the UI, missing ownership checks, roles that cannot be revoked, no protection for the last administrator, over-privileged defaults;
    - external providers called directly from many places instead of through one interface;
-   - environments that cannot be rebuilt from documentation; mixed languages in the code or texts hard-coded in the UI.
+   - environments that cannot be rebuilt from documentation; mixed languages in the code or texts hard-coded in the UI;
+   - colours, fonts and spacing hard-coded in screens instead of shared tokens, and components duplicated with small visual differences.
 4. **Write the As-is report** (deliverable):
    1. summary;
    2. sources analysed;
@@ -314,7 +315,7 @@ Record active triggers in the Project Register (working rules).
 | 8 | Value | Business & roadmap | Decide how the solution creates value and in which order it is released |
 | 9 | Technical analysis | Architecture | Choose stack, modules, deployment and how it all runs, with diagrams |
 | 10 | Verification | Test plan | Derive tests from the documents so every requirement is verifiable |
-| 11 | Hand-off | Implementation prompts | Turn everything into prompts that let an agent or team build it faithfully |
+| 11 | Hand-off | Implementation prompts | Turn everything into prompts and a hand-off kit (documents, design tokens, assets, mock-ups) that let an agent or team build it faithfully |
 
 Each phase lists: goal, how to run it, deliverable outline, exit criteria. Scale depth to the level. Advance only when exit criteria are met, or when the user knowingly accepts moving on with listed gaps.
 
@@ -429,7 +430,7 @@ The section also decides:
 - Ask for existing brand assets (logo, colours, fonts, tone of voice).
 - Recommend a starting base instead of inventing from scratch: Material Design, Apple Human Interface Guidelines, an established web component kit (e.g. shadcn/ui), or a custom style if the brand demands it.
 - Recommend tools available in the session: frontend/visual design skills, design-system skills, accessibility-review skills, and a design artifact type for mock-ups. If useful ones are not installed, tell the user which kind of skill would help and why.
-- Essential level: pick a base system and adjust colours/typography; do not build a design system.
+- Essential level: pick a base system and adjust colours/typography; do not build a design system. Still record the adjusted values as tokens and list the assets (items 11 and 12): the build needs them at every level.
 
 **Deliverable: Visual guidelines**
 1. Design principles (3–5) and tone of voice
@@ -442,8 +443,10 @@ The section also decides:
 8. Motion and feedback (e.g. highlight what changed)
 9. Copy guidelines (labels, errors, confirmations, inline help style)
 10. Accessibility rules
+11. **Design tokens**: every value above (colours with exact codes, type scale, spacing, radius, elevation, motion durations, and themes such as dark mode if in scope) in a machine-readable file (for example JSON or CSS variables). The build imports this file; the document and the file always hold the same values.
+12. **Assets**: logo and its variants, fonts with their licence, icon set, illustrations and default images, with their source files and where they are kept.
 
-**Exit**: the user approves the style on at least one sample screen.
+**Exit**: the user approves the style on at least one sample screen; the tokens file and the asset list are ready for the hand-off kit (Phase 11).
 
 ### Phase 4: **Mock-ups**
 
@@ -653,7 +656,7 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - **Languages** (when the app has more than one) → every text exists in every app language, the fallback works when one is missing, layouts hold with the longest language, formats follow the user's locale.
 - **Environment setup guide** (from Standard up) → a fresh environment built by following only the guide passes the health check and the smoke test.
 - **Accessibility** → automated + manual checks against the target.
-- **Visual** → key screens match the Visual guidelines.
+- **Visual** → key screens match their mock-ups and the Visual guidelines; the component reference page shows every state; no colour, font, size or spacing outside the tokens (a lint rule or a review check).
 
 **Deliverable: Test plan**: strategy and levels (unit, integration, end-to-end, NFR) → environments and test data → test cases (T-) with ID, source requirement, preconditions, steps, expected result, priority → coverage matrix (requirement → tests) → entry/exit criteria.
 
@@ -668,16 +671,25 @@ Every LEG- requirement that changes behaviour goes up into the Master or Solutio
 - *app builders / no-code*: smaller, more visual steps, one screen or flow at a time;
 - *human team*: the same prompts work as work packages / tickets.
 
+**Hand-off kit.** The prompts never travel alone. The kit given to the builder contains:
+- the rules file (PR-00) and the prompts;
+- the deliverables, as files or exports (the builder may not be able to open living documents);
+- the **design tokens file and the assets** (Visual guidelines, items 11 and 12);
+- the mock-up images and the navigable prototype link;
+- the Project Register (working rules).
+
+For a coding agent, place the kit in the repository (for example `docs/` for the documents and `design/` for tokens and assets), so every prompt can point to real files. List the kit's contents in PR-00.
+
 **Prompt set (scale to level)**
-- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions with the language of the code and of the documents, the rule that no code outside an adapter depends directly on an external provider, the rule that every change to an environment, its configuration or an external service updates the environment setup guide in the same step, the permission principles (server-side enforcement, least privilege, no feature without its row in the permission matrix), "do not invent rules: ask or flag", definition of done, how to report deviations back.
+- **PR-00 Context and rules** (becomes the permanent rules file): product summary, glossary, roles, document list with links and hierarchy, the rule that the Master wins, ID scheme, coding conventions with the language of the code and of the documents, the rule that no code outside an adapter depends directly on an external provider, the rule that every change to an environment, its configuration or an external service updates the environment setup guide in the same step, the permission principles (server-side enforcement, least privilege, no feature without its row in the permission matrix), the design rules (use only the design-system tokens and components, never hard-code a colour, font, size or spacing, follow the mock-ups, report any visual deviation instead of improvising), the contents of the hand-off kit, "do not invent rules: ask or flag", definition of done, how to report deviations back.
 - **PR-01 Project foundation and architecture**: stack, repository structure, environments and their **environment setup guide** (Architecture, section 8), CI/CD, the adapter for each external service (Solution design, section 4), configuration and parameter/feature-flag mechanism, where translatable texts live, audit logging, authentication skeleton, observability (health-check endpoint and external probe, analytics behind one component).
-- **PR-02 Design system**: implement Visual guidelines as tokens and components with their states; accessibility baseline.
+- **PR-02 Design system**, run before any feature prompt: import the tokens file and the assets from the kit, and quote the token values and the component states in the prompt itself (not only a link). Build every core component with all its states, plus a reference page that shows them side by side, so the result can be compared with the Visual guidelines; accessibility baseline (contrast, touch targets, focus).
 - **PR-03…n Feature modules**, ordered by roadmap phase and dependency (domain model first). When its trigger is active, the platform admin console has its own prompt in the first development phase. Each one contains:
   1. Objective
   2. Scope in / out (F- IDs)
   3. Domain entities and states involved (E-)
   4. Rules to implement (R-), with defaults
-  5. Screens to build (S-) referencing mock-ups, their place in the navigation map, the VIS- entries they follow (when the multi-context trigger is active) and the Visual guidelines
+  5. Screens to build (S-), with their mock-up images attached or linked from the kit, built only from design-system components, with the empty, error and loading states as drawn, referencing their place in the navigation map, the VIS- entries they follow (when the multi-context trigger is active) and the Visual guidelines
   6. Processes to support (P-)
   7. Permissions (its rows of the permission matrix and its ownership rules, quoted), notifications, parameters, audit requirements
   8. Integrations and APIs
@@ -723,6 +735,7 @@ Run these at each phase exit and after every significant change. Report findings
 - Every plan limit and roadmap feature in Business matches the Master and PAR-.
 - Every LEG- requirement is reflected in Master/design and tested.
 - Every NFR- has an architectural answer and a test.
+- Every value in the Visual guidelines matches the tokens file; PR-02 quotes the tokens; every feature prompt points to its mock-ups; the hand-off kit contains the tokens file and the assets.
 - Every external service (INT-, and side services such as analytics or push) sits behind an interface named in Solution design section 4; no module depends on a provider directly.
 - The three languages (deliverables, app, code) are recorded in the Project Register (working rules), the app languages match Localisation, and PR-00 states the language of the code.
 - Once the build has started: every environment, managed service and secret named in Architecture appears in the environment setup guide.
@@ -834,4 +847,4 @@ The goal is to share and validate the solution before building it.
 
 ## 11. Finishing
 
-The analysis is complete when, for the chosen level: all deliverables in scope are validated, no blocking open points remain, coherence checks pass, and the implementation prompts are produced. Give the user a final summary: documents with links (including the navigable prototype), level and triggers, deferred items, open non-blocking points, and the recommended first prompt to run.
+The analysis is complete when, for the chosen level: all deliverables in scope are validated, no blocking open points remain, coherence checks pass, and the implementation prompts are produced. Give the user a final summary: documents with links (including the navigable prototype), the hand-off kit and where it lives, level and triggers, deferred items, open non-blocking points, and the recommended first prompt to run.

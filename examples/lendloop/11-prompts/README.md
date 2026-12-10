@@ -2,6 +2,8 @@
 
 Target agent: a coding agent working in the repository (neutral form, with the rules file named `CLAUDE.md` / `AGENTS.md`).
 
+**Hand-off kit**, placed in the repository: the analysis documents in `docs/analysis/`, the design tokens in `design/tokens.json` and the assets in `design/assets/` ([Visual guidelines](../03-visual-guidelines.md) § 11–12), the mock-up images in `design/mockups/`, the [prototype](../prototype/index.html) and the [Project register](../00-project-register.md). PR-02 (design system) runs before any feature prompt.
+
 | ID | Prompt | Phase | Features |
 |---|---|---|---|
 | [PR-00](PR-00-context-and-rules.md) | Context and rules → permanent rules file | — | all |

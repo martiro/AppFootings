@@ -9,6 +9,8 @@ LendLoop is a mobile app where neighbours lend tools and household items to each
 The analysis lives in `docs/analysis/`. When documents disagree, the higher one wins:
 1. Brief → 2. **Master (source of truth)** → 3. Visual guidelines, Mock-ups → 4. Processes, Solution design → 5. Compliance → 6. Architecture → 7. Test plan.
 
+**Hand-off kit.** `docs/analysis/` holds the documents, `design/tokens.json` the design tokens, `design/assets/` the logo, fonts, icons and illustrations, and `design/mockups/` the mock-up images; the [navigable prototype](../prototype/index.html) shows the flows.
+
 Read the [Project register (working rules)](../00-project-register.md) first: it holds the document status, the copies table and the counters, and it is kept up to date as the documents change.
 
 ## Glossary
@@ -24,7 +26,7 @@ Requirements use stable IDs: F (feature), R (rule), VIS (visibility across group
 - **Do not invent business rules.** If something is missing or ambiguous, stop and list the question with the related IDs.
 - Every value listed in Solution design § 3 is a **parameter** read from configuration, never hard-coded.
 - Nothing is hard-deleted: use cancelled states and write every state change to the audit log.
-- Respect the Visual guidelines tokens and components; do not add new colours or fonts.
+- **Design:** use only the tokens from `design/tokens.json` and the design-system components (PR-02); never hard-code a colour, font, size or spacing; build each screen as its mock-up in `design/mockups/`. If a screen needs something the design system lacks, stop and report it instead of improvising.
 - Disabled actions always show their reason.
 - **Permissions:** enforce every check on the server, never only in the app; least privilege by default; no feature is built without its rows in the permission matrix (Master § 3).
 - Personal data: never expose an exact address before a loan is accepted (LEG-02).
